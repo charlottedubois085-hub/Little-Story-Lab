@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Little Story Lab — Elmer Activities</title>
+
+  <script>
+    (function () {
+      const MODE_KEY = "lsl_mode";
+      const saved = localStorage.getItem(MODE_KEY) || "light";
+      if (saved === "dark") document.documentElement.classList.add("dark");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-page:#ece9fb;
+      --surface:#ffffff;
+
+      --panel:#fbf7ff;
+      --panel-2:#f7f6fb;
+
+      --ink:#2a225a;
+      --muted:#6b62a3;
+
+      --icon-bg:#f1edff;
+      --active-bg:#e9e3ff;
+
+      --outline:rgba(42,34,90,.18);
+      --outline-soft:rgba(42,34,90,.10);
+
+      --accent:#f2a56a;
+      --accent-hover:#eb9451;
+
+      --radius-xl:22px;
+      --radius-lg:18px;
+      --radius-md:14px;
+
+      --shadow:0 12px 28px rgba(0,0,0,.10);
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg-page);
+      color:var(--ink);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .app{
+  width:min(95vw, 1360px);
+  margin:24px auto;
+  background:var(--surface);
+  border-radius:22px;
+  box-shadow:0 12px 28px rgba(0,0,0,.1);
+  overflow:hidden;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+
+    header{
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 22px;
+      border-bottom:1px solid rgba(0,0,0,.06);
+      background:rgba(255,255,255,.75);
+      position:relative;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      font-size:22px;
+    }
+
+    .brand .logo{
+      width:32px;
+      height:32px;
+      border-radius:10px;
+      background:var(--icon-bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      flex-shrink:0;
+      border:1px solid rgba(42,34,90,.08);
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .brand .logo img{
+      width:100% !important;
+      height:100% !important;
+      object-fit:contain;
+      display:block;
+    }
+
+    .nav{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+
+    .nav__icon{
+      width:54px;
+      height:44px;
+      border-radius:16px;
+      border:1px solid transparent;
+      background:transparent;
+      display:grid;
+      place-items:center;
+      text-decoration:none;
+      cursor:pointer;
+      transition: background .2s ease, border-color .2s ease, filter .2s ease;
+    }
+
+    .nav__icon svg{
+      width:24px;
+      height:24px;
+      fill:var(--ink);
+      opacity:.95;
+      transition: fill .2s ease, opacity .2s ease;
+    }
+
+    .nav__icon:hover{
+      background:var(--icon-bg);
+      border-color:rgba(42,34,90,.08);
+    }
+
+    .nav__icon.is-active{
+      background:var(--active-bg);
+      border-color:rgba(42,34,90,.10);
+    }
+
+    .signin{
+      padding:10px 16px;
+      border-radius:16px;
+      border:2px solid rgba(42,34,90,.18);
+      background:#fff;
+      font-weight:700;
+      text-decoration:none;
+      color:var(--ink);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:90px;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .signin:hover{
+      background:rgba(241,237,255,.55);
+    }
+
+    main{
+      background:var(--panel-2);
+      padding:22px;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .wrap{
+      background:transparent;
+      border:none;
+      border-radius:0;
+      padding:0;
+    }
+
+    .page-head{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:16px;
+      align-items:stretch;
+      margin-bottom:16px;
+    }
+
+    .book-hero{
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(42,34,90,.08);
+      border-radius:var(--radius-xl);
+      padding:18px;
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+    }
+
+    .cover{
+      width:140px;
+      min-width:140px;
+      height:170px;
+      border-radius:18px;
+      border:1px solid rgba(42,34,90,.10);
+      background:#fff;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+
+    .cover img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .book-meta h1{
+      margin:0 0 4px;
+      font-size:32px;
+      line-height:1.05;
+      letter-spacing:-0.2px;
+    }
+
+    .book-meta .by{
+      margin:0 0 10px;
+      color:rgba(42,34,90,.72);
+      font-weight:600;
+      font-size:16px;
+    }
+
+    .stars{
+      display:flex;
+      gap:6px;
+      align-items:center;
+      margin-bottom:10px;
+      color:#f2b84b;
+      font-size:18px;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .chip{
+      background:#ffe6d4;
+      color:#6a3b1e;
+      border:1px solid rgba(106,59,30,0.12);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:13px;
+    }
+
+    .hero-actions{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .btn-soft{
+      height:44px;
+      padding:0 14px;
+      border-radius:16px;
+      border:1px solid rgba(42,34,90,.10);
+      background:#fff;
+      font-weight:800;
+      color:var(--ink);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    .btn-soft:hover{
+      background:var(--icon-bg);
+    }
+
+    .btn-accent{
+      height:44px;
+      padding:0 14px;
+      border-radius:16px;
+      border:none;
+      background:var(--accent);
+      font-weight:900;
+      color:#2b1f40;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    .btn-accent:hover{
+      background:var(--accent-hover);
+    }
+
+    .info-card{
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(42,34,90,.08);
+      border-radius:var(--radius-xl);
+      padding:18px;
+    }
+
+    .info-card h3{
+      margin:0 0 8px;
+      font-size:16px;
+      font-weight:900;
+    }
+
+    .small{
+      margin:0 0 10px;
+      color:rgba(42,34,90,.72);
+      font-weight:600;
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .controls{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:12px;
+      margin:14px 0 18px;
+      align-items:center;
+    }
+
+    .search{
+      background:#fff;
+      border:2px solid rgba(170,155,230,.35);
+      border-radius:16px;
+      padding:10px 12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .search input{
+      border:none;
+      outline:none;
+      width:100%;
+      font-size:15px;
+      font-family:inherit;
+      color:var(--ink);
+      font-weight:600;
+      background:transparent;
+    }
+
+    .search .icon{
+      color:var(--muted);
+      font-weight:900;
+    }
+
+    .dropdowns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    select{
+      height:44px;
+      padding:0 12px;
+      border-radius:16px;
+      border:2px solid rgba(170,155,230,.35);
+      background:#fff;
+      font-family:inherit;
+      font-weight:800;
+      color:var(--ink);
+      cursor:pointer;
+    }
+
+    .activities-scroll{
+      max-height:620px;
+      overflow-y:auto;
+      overflow-x:hidden;
+      padding-right:8px;
+      scroll-behavior:smooth;
+    }
+
+    .activities-scroll::-webkit-scrollbar{
+      width:10px;
+    }
+
+    .activities-scroll::-webkit-scrollbar-track{
+      background:rgba(42,34,90,.06);
+      border-radius:999px;
+    }
+
+    .activities-scroll::-webkit-scrollbar-thumb{
+      background:rgba(42,34,90,.22);
+      border-radius:999px;
+    }
+
+    .activities-scroll::-webkit-scrollbar-thumb:hover{
+      background:rgba(42,34,90,.32);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:16px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(42,34,90,.08);
+      border-radius:var(--radius-xl);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card h2{
+      margin:0 0 6px;
+      font-size:18px;
+      font-weight:900;
+    }
+
+    .meta-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin:10px 0 12px;
+    }
+
+    .pill{
+      background:rgba(241,237,255,.9);
+      border:1px solid rgba(42,34,90,.08);
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      color:var(--ink);
+    }
+
+    .section{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px dashed rgba(42,34,90,0.18);
+    }
+
+    .label{
+      font-size:12px;
+      font-weight:900;
+      color:rgba(42,34,90,.65);
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      margin:0 0 6px;
+    }
+
+    ul{
+      margin:0;
+      padding-left:18px;
+    }
+
+    li{
+      margin-bottom:6px;
+      font-size:14px;
+      line-height:1.35;
+      font-weight:600;
+      color:rgba(42,34,90,.88);
+    }
+
+    .note{
+      background:rgba(233,227,255,.55);
+      border:1px solid rgba(42,34,90,.10);
+      border-radius:16px;
+      padding:10px 12px;
+      color:rgba(42,34,90,.75);
+      font-size:13px;
+      font-weight:600;
+      margin-top:10px;
+    }
+
+    .footer{
+      margin-top:18px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      color:rgba(42,34,90,.65);
+      font-size:13px;
+      font-weight:600;
+    }
+
+    html.dark body{
+      background:#0f0d22;
+      color:#f3f2ff;
+    }
+
+    html.dark .app{
+      background:#141133;
+      box-shadow:0 12px 28px rgba(0,0,0,.45);
+    }
+
+    html.dark header{
+      background:rgba(20,17,51,.85);
+      border-bottom-color:rgba(255,255,255,.08);
+    }
+
+    html.dark .brand .logo{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.10);
+    }
+
+    html.dark .nav__icon svg{
+      fill:#f3f2ff;
+      opacity:.95;
+    }
+
+    html.dark .nav__icon:hover{
+      background:rgba(255,255,255,.07);
+      border-color:rgba(255,255,255,.10);
+    }
+
+    html.dark .nav__icon.is-active{
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.14);
+    }
+
+    html.dark .signin{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.18);
+      color:#f3f2ff;
+    }
+
+    html.dark .signin:hover{
+      background:rgba(255,255,255,.10);
+    }
+
+    html.dark main{
+      background:#1b1840;
+    }
+
+    html.dark .book-hero,
+    html.dark .info-card{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(196,180,255,.18);
+    }
+
+    html.dark .cover{
+      background:#141038;
+      border-color:rgba(196,180,255,.20);
+    }
+
+    html.dark .book-meta .by,
+    html.dark .small,
+    html.dark .footer{
+      color:rgba(243,242,255,.70);
+    }
+
+    html.dark .chip{
+      background:rgba(242,165,106,.16);
+      color:#ffd5bd;
+      border-color:rgba(242,165,106,.22);
+    }
+
+    html.dark .pill{
+      background:rgba(255,255,255,.08);
+      border-color:rgba(196,180,255,.18);
+      color:#f3f2ff;
+    }
+
+    html.dark .btn-soft{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.14);
+      color:#f3f2ff;
+    }
+
+    html.dark .btn-soft:hover{
+      background:rgba(255,255,255,.10);
+    }
+
+    html.dark .btn-accent{
+      background:#f2a56a;
+      color:#2b1f40;
+    }
+
+    html.dark .btn-accent:hover{
+      background:#eb9451;
+    }
+
+    html.dark .search{
+      background:#141038;
+      border-color:rgba(196,180,255,.28);
+    }
+
+    html.dark .search .icon{
+      color:rgba(243,242,255,.65);
+    }
+
+    html.dark .search input{
+      color:#f3f2ff;
+    }
+
+    html.dark .search input::placeholder{
+      color:rgba(243,242,255,.55);
+    }
+
+    html.dark select{
+      background:#141038;
+      border-color:rgba(196,180,255,.28);
+      color:#f3f2ff;
+    }
+
+    html.dark .activities-scroll::-webkit-scrollbar-track{
+      background:rgba(255,255,255,.08);
+    }
+
+    html.dark .activities-scroll::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,.22);
+    }
+
+    html.dark .activities-scroll::-webkit-scrollbar-thumb:hover{
+      background:rgba(255,255,255,.34);
+    }
+
+    html.dark .card{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(196,180,255,.18);
+    }
+
+    html.dark li{
+      color:rgba(243,242,255,.86);
+    }
+
+    html.dark .label{
+      color:rgba(243,242,255,.62);
+    }
+
+    html.dark .section{
+      border-top-color:rgba(243,242,255,.18);
+    }
+
+    html.dark .note{
+      background:rgba(255,255,255,.08);
+      border-color:rgba(196,180,255,.18);
+      color:rgba(243,242,255,.75);
+    }
+
+    @media (max-width: 980px){
+      .page-head{grid-template-columns:1fr;}
+      .controls{grid-template-columns:1fr;}
+      .dropdowns{justify-content:flex-start;}
+      .grid{grid-template-columns:1fr;}
+      .activities-scroll{max-height:620px;}
+    }
+
+    @media (max-width:600px){
+      .activities-scroll{max-height:520px;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="assets/logo.png" alt="Little Story Lab logo">
+        </div>
+        <span class="brand-name">Little Story Lab</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__icon" href="index.html" aria-label="Home" title="Home" data-page="index">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2 3 10.4V21h6v-6h6v6h6V10.4L12 3.2Z"></path>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="library.html" data-page="library" title="Library">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-book-fill" viewBox="0 0 16 16">
+            <path d="M8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="activities.html" aria-label="Activities" title="Activities" data-page="activities">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-puzzle-fill" viewBox="0 0 16 16">
+            <path d="M3.112 3.645A1.5 1.5 0 0 1 4.605 2H7a.5.5 0 0 1 .5.5v.382c0 .696-.497 1.182-.872 1.469a.5.5 0 0 0-.115.118l-.012.025L6.5 4.5v.003l.003.01q.005.015.036.053a.9.9 0 0 0 .27.194C7.09 4.9 7.51 5 8 5c.492 0 .912-.1 1.19-.24a.9.9 0 0 0 .271-.194.2.2 0 0 0 .036-.054l.003-.01v-.008l-.012-.025a.5.5 0 0 0-.115-.118c-.375-.287-.872-.773-.872-1.469V2.5A.5.5 0 0 1 9 2h2.395a1.5 1.5 0 0 1 1.493 1.645L12.645 6.5h.237c.195 0 .42-.147.675-.48.21-.274.528-.52.943-.52.568 0 .947.447 1.154.862C15.877 6.807 16 7.387 16 8s-.123 1.193-.346 1.638c-.207.415-.586.862-1.154.862-.415 0-.733-.246-.943-.52-.255-.333-.48-.48-.675-.48h-.237l.243 2.855A1.5 1.5 0 0 1 11.395 14H9a.5.5 0 0 1-.5-.5v-.382c0-.696.497-1.182.872-1.469a.5.5 0 0 0 .115-.118l.012-.025.001-.006v-.003l-.003-.01a.2.2 0 0 0-.036-.053.9.9 0 0 0-.27-.194C8.91 11.1 8.49 11 8 11s-.912.1-1.19.24a.9.9 0 0 0-.271.194.2.2 0 0 0-.036.054l-.003.01v.002l.001.006.012.025c.016.027.05.068.115.118.375.287.872.773.872 1.469v.382a.5.5 0 0 1-.5.5H4.605a1.5 1.5 0 0 1-1.493-1.645L3.356 9.5h-.238c-.195 0-.42.147-.675.48-.21.274-.528.52-.943.52-.568 0-.947-.447-1.154-.862C.123 9.193 0 8.613 0 8s.123-1.193.346-1.638C.553 5.947.932 5.5 1.5 5.5c.415 0 .733.246.943.52.255.333.48.48.675.48h.238z"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="profile.html" aria-label="Profile" title="Profile" data-page="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.2 0-8 2.2-8 5v1h16v-1c0-2.8-3.8-5-8-5Z"></path>
+          </svg>
+        </a>
+      </nav>
+
+      <a class="signin" href="signin.html">Sign In</a>
+    </header>
+
+    <main>
+      <section class="wrap">
+        <section class="page-head">
+          <div class="book-hero">
+            <div class="cover" aria-label="Elmer book cover">
+              <img src="assets/covers/elmer.jpg" alt="Elmer book cover"
+                onerror="this.style.display='none'; this.parentElement.style.background='#2f2b6f'; this.parentElement.style.color='white'; this.parentElement.style.fontWeight='900'; this.parentElement.style.fontSize='14px'; this.parentElement.innerHTML='Book<br/>Cover';">
+            </div>
+
+            <div class="book-meta">
+              <h1>Elmer</h1>
+              <p class="by">By David McKee</p>
+
+              <div class="stars" aria-label="Rating 5 out of 5">
+                ★ ★ ★ ★ ★
+                <span style="color:rgba(42,34,90,.65); font-size:13px; font-weight:800;">(5.0)</span>
+              </div>
+
+              <div class="chips">
+                <span class="chip">PSED</span>
+                <span class="chip">Comm &amp; Lang</span>
+                <span class="chip">3–4 yrs</span>
+                <span class="chip">Theme: Feelings</span>
+              </div>
+
+              <div class="hero-actions">
+                <a class="btn-accent" href="#activities">Jump to Activities ↓</a>
+                <a class="btn-soft" href="library.html">← Back to Library</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="info-card">
+            <h3>Quick Teaching Focus</h3>
+            <p class="small">
+              This story supports children to celebrate differences, build confidence and belonging,
+              and use rich describing language (colours, patterns, feelings).
+            </p>
+            <p class="small"><strong>Key language:</strong> “Same / different”, “unique”, “pattern”, “I notice…”, “I feel…”</p>
+            <p class="small"><strong>Ideal group size:</strong> Whole class story time + small-group creative tasks.</p>
+          </aside>
+        </section>
+
+        <section class="controls" aria-label="Activity controls">
+          <div class="search">
+            <span class="icon">🔎</span>
+            <input id="searchInput" type="text" placeholder="Search activities (e.g., colours, feelings, patterns, art, confidence)..." />
+          </div>
+
+          <div class="dropdowns">
+            <select id="ageFilter" aria-label="Filter by age">
+              <option value="all">Age: All</option>
+              <option value="3-4">3–4 yrs</option>
+              <option value="4-5">4–5 yrs</option>
+            </select>
+
+            <select id="eyfsFilter" aria-label="Filter by EYFS">
+              <option value="all">EYFS: All</option>
+              <option value="psed">PSED</option>
+              <option value="cl">Comm & Lang</option>
+              <option value="lit">Literacy</option>
+              <option value="ead">EAD</option>
+              <option value="pd">Physical Dev</option>
+              <option value="math">Maths</option>
+              <option value="uw">Understanding the World</option>
+            </select>
+          </div>
+        </section>
+
+        <section id="activities">
+          <div class="activities-scroll">
+            <div class="grid">
+              <article class="card activity" data-age="3-4 4-5" data-eyfs="psed cl">
+                <h2>1) “What Makes Me, Me?” Circle Time</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: PSED</span>
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">Age: 3–5</span>
+                  <span class="pill">Time: 10–15 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Children recognise similarities and differences and speak positively about themselves.</li>
+                    <li>Children listen, take turns, and use feeling words confidently.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Mirror or “All About Me” photo cards</li>
+                    <li>Emotion cards (proud, worried, excited, calm)</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>After reading: “Why did Elmer want to look like the other elephants?”</li>
+                    <li>Prompt: “One thing that makes me special is…”</li>
+                    <li>Link to belonging: “How did the herd make Elmer feel included?”</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Differentiation:</strong> Sentence starters + visuals. Challenge confident speakers to ask a peer “Tell me more…”.</div>
+              </article>
+
+              <article class="card activity" data-age="3-4 4-5" data-eyfs="ead cl">
+                <h2>2) Elmer Patchwork Collage</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: EAD</span>
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">Age: 3–5</span>
+                  <span class="pill">Time: 20–25 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Explore colours, patterns, and texture through creative making.</li>
+                    <li>Use descriptive vocabulary (bright, dull, stripes, spots, squares).</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Coloured paper scraps / wrapping paper / fabric squares</li>
+                    <li>Glue sticks, scissors, pre-cut elephant outline</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Show Elmer’s patchwork pattern—ask children what shapes and colours they notice.</li>
+                    <li>Children fill an elephant outline with “patches”.</li>
+                    <li>Invite talk: “My patch is ___ because…”</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Extension:</strong> Create a class “Herd Wall” with everyone’s elephants—no two the same.</div>
+              </article>
+
+              <article class="card activity" data-age="4-5" data-eyfs="lit cl">
+                <h2>3) Feelings Timeline: Elmer’s Emotions</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: Literacy</span>
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">Age: 4–5</span>
+                  <span class="pill">Time: 15–20 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Retell key events using time words (first, then, next, finally).</li>
+                    <li>Link events to emotions and explain why Elmer felt that way.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>4–6 simple story pictures and emotion faces</li>
+                    <li>Strip of paper or pocket chart</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Children place story pictures in order.</li>
+                    <li>Add emotion face to each: “Elmer felt ___ when…”</li>
+                    <li>Ask: “What could the herd say to help Elmer?”</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Assessment:</strong> Note who can justify emotions with “because…”.</div>
+              </article>
+
+              <article class="card activity" data-age="3-4 4-5" data-eyfs="math uw">
+                <h2>4) Pattern Hunt: Spots, Stripes &amp; Squares</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: Maths</span>
+                  <span class="pill">EYFS: Understanding the World</span>
+                  <span class="pill">Age: 3–5</span>
+                  <span class="pill">Time: 10–15 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Recognise and describe patterns in the environment.</li>
+                    <li>Compare objects using language such as same, different, more, less, and repeating.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Pattern cards (striped, spotted, checkered)</li>
+                    <li>Clipboards or “I Spy” sheet</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Quick recap: “Elmer has lots of different patches.”</li>
+                    <li>Children hunt for patterns around the room or outdoor area.</li>
+                    <li>Share back: “I found ___ that is ___.”</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Extension:</strong> Build a repeating pattern strip using two or three colours or shapes.</div>
+              </article>
+
+              <article class="card activity" data-age="4-5" data-eyfs="pd psed">
+                <h2>5) “Elephant Parade” Cooperative Game</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: Physical Dev</span>
+                  <span class="pill">EYFS: PSED</span>
+                  <span class="pill">Age: 4–5</span>
+                  <span class="pill">Time: 15–20 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Develop coordination and teamwork through group movement.</li>
+                    <li>Practice turn-taking, encouragement, and inclusive play.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Hoops or floor markers</li>
+                    <li>Music and a “leader” badge</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Create a simple route with stops (slow, fast, tip-toe, stomp).</li>
+                    <li>Children move as a “herd” following the leader.</li>
+                    <li>Swap leaders and practise positive talk: “You can do it!”</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Reflection:</strong> “How did it feel when everyone followed you?”</div>
+              </article>
+
+              <article class="card activity" data-age="3-4 4-5" data-eyfs="psed cl ead">
+                <h2>6) “Elmer Day” Class Celebration Plan</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: PSED</span>
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">EYFS: EAD</span>
+                  <span class="pill">Age: 3–5</span>
+                  <span class="pill">Time: 20–30 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Children contribute ideas to a shared plan.</li>
+                    <li>Celebrate diversity and build a sense of belonging.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Large paper for a class mind map</li>
+                    <li>Stickers, markers, optional colourful dress-up note</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Discuss: “The elephants made a special day—what could our class do?”</li>
+                    <li>Collect ideas: decorations, music, games, kindness notes.</li>
+                    <li>Pick 3 ideas to do this week using a sticker vote.</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Safeguarding note:</strong> Keep the focus on kindness and inclusion.</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="footer">
+            <div>Tip: Duplicate this page for other books — just change title, tags, and activities.</div>
+            <div>Little Story Lab • Elmer</div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function setActiveNav(){
+      const file = window.location.pathname.split("/").pop() || "index.html";
+      const map = {
+        "index.html": "index",
+        "library.html": "library",
+        "activities.html": "activities",
+        "profile.html": "profile",
+        "signin.html": "signin",
+        "elmer-activity.html": "library",
+        "elmer-activities.html": "library",
+        "monkeypuzzle-activity.html": "library"
+      };
+      const current = map[file] || "index";
+
+      document.querySelectorAll(".nav__icon").forEach(a => {
+        a.classList.remove("is-active");
+        if (a.dataset.page === current) a.classList.add("is-active");
+      });
+    })();
+
+    const searchInput = document.getElementById("searchInput");
+    const ageFilter = document.getElementById("ageFilter");
+    const eyfsFilter = document.getElementById("eyfsFilter");
+    const cards = Array.from(document.querySelectorAll(".activity"));
+
+    function applyFilters(){
+      const q = searchInput.value.trim().toLowerCase();
+      const age = ageFilter.value;
+      const eyfs = eyfsFilter.value;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const ages = card.dataset.age || "";
+        const eyfsTags = card.dataset.eyfs || "";
+
+        const matchesSearch = !q || text.includes(q);
+        const matchesAge = (age === "all") || ages.includes(age);
+        const matchesEyfs = (eyfs === "all") || eyfsTags.includes(eyfs);
+
+        card.style.display = (matchesSearch && matchesAge && matchesEyfs) ? "block" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    ageFilter.addEventListener("change", applyFilters);
+    eyfsFilter.addEventListener("change", applyFilters);
+  </script>
+</body>
+</html>

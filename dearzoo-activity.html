@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Little Story Lab — Dear Zoo Activities</title>
+
+  <script>
+    (function () {
+      const MODE_KEY = "lsl_mode";
+      const saved = localStorage.getItem(MODE_KEY) || "light";
+      if (saved === "dark") document.documentElement.classList.add("dark");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-page:#ece9fb;
+      --surface:#ffffff;
+
+      --panel:#fbf7ff;
+      --panel-2:#f7f6fb;
+
+      --ink:#2a225a;
+      --muted:#6b62a3;
+
+      --icon-bg:#f1edff;
+      --active-bg:#e9e3ff;
+
+      --outline:rgba(42,34,90,.18);
+      --outline-soft:rgba(42,34,90,.10);
+
+      --accent:#f2a56a;
+      --accent-hover:#eb9451;
+
+      --radius-xl:22px;
+      --radius-lg:18px;
+      --radius-md:14px;
+
+      --shadow:0 12px 28px rgba(0,0,0,.10);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg-page);
+      color:var(--ink);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .app{
+      width:min(95vw, 1360px);
+      margin:24px auto;
+      background:var(--surface);
+      border-radius:22px;
+      box-shadow:0 12px 28px rgba(0,0,0,.1);
+      overflow:hidden;
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+
+    header{
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 22px;
+      border-bottom:1px solid rgba(0,0,0,.06);
+      background:rgba(255,255,255,.75);
+      position:relative;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      font-size:22px;
+    }
+
+    .brand .logo{
+      width:32px;
+      height:32px;
+      border-radius:10px;
+      background:var(--icon-bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      flex-shrink:0;
+      border:1px solid rgba(42,34,90,.08);
+    }
+
+    .brand .logo img{
+      width:100% !important;
+      height:100% !important;
+      object-fit:contain;
+      display:block;
+    }
+
+    .nav{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+
+    .nav__icon{
+      width:54px;height:44px;
+      border-radius:16px;
+      border:1px solid transparent;
+      background:transparent;
+      display:grid;
+      place-items:center;
+      text-decoration:none;
+      cursor:pointer;
+    }
+
+    .nav__icon svg{
+      width:24px;height:24px;
+      fill:var(--ink);
+      opacity:.95;
+    }
+
+    .nav__icon:hover{
+      background:var(--icon-bg);
+      border-color:rgba(42,34,90,.08);
+    }
+
+    .nav__icon.is-active{
+      background:var(--active-bg);
+      border-color:rgba(42,34,90,.10);
+    }
+
+    .signin{
+      padding:10px 16px;
+      border-radius:16px;
+      border:2px solid rgba(42,34,90,.18);
+      background:#fff;
+      font-weight:700;
+      text-decoration:none;
+      color:var(--ink);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:90px;
+    }
+
+    main{
+      padding:22px;
+      background:var(--panel-2);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .wrap{
+      background:transparent;
+      border:none;
+      border-radius:0;
+      padding:0;
+    }
+
+    .page-head{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+
+    .book-hero{
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(42,34,90,.08);
+      border-radius:var(--radius-xl);
+      padding:18px;
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+    }
+
+    .cover{
+      width:140px;
+      min-width:140px;
+      height:170px;
+      border-radius:18px;
+      border:1px solid rgba(42,34,90,.10);
+      background:#fff;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+
+    .cover img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .book-meta h1{
+      margin:0 0 4px;
+      font-size:32px;
+      line-height:1.05;
+      letter-spacing:-0.2px;
+    }
+
+    .book-meta .by{
+      margin:0 0 10px;
+      color:rgba(42,34,90,.72);
+      font-weight:600;
+      font-size:16px;
+    }
+
+    .stars{
+      display:flex;
+      gap:6px;
+      align-items:center;
+      margin-bottom:10px;
+      color:#f2b84b;
+      font-size:18px;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .chip{
+      background:#ffe6d4;
+      color:#6a3b1e;
+      border:1px solid rgba(106,59,30,0.12);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:13px;
+    }
+
+    .hero-actions{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .btn-soft{
+      height:44px;
+      padding:0 14px;
+      border-radius:16px;
+      border:1px solid rgba(42,34,90,.10);
+      background:#fff;
+      font-weight:800;
+      color:var(--ink);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    .btn-soft:hover{ background:var(--icon-bg); }
+
+    .btn-accent{
+      height:44px;
+      padding:0 14px;
+      border-radius:16px;
+      border:none;
+      background:var(--accent);
+      font-weight:900;
+      color:#2b1f40;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    .btn-accent:hover{ background:var(--accent-hover); }
+
+    .info-card{
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(42,34,90,.08);
+      border-radius:var(--radius-xl);
+      padding:18px;
+    }
+
+    .info-card h3{
+      margin:0 0 8px;
+      font-size:16px;
+      font-weight:900;
+    }
+
+    .small{
+      margin:0 0 10px;
+      color:rgba(42,34,90,.72);
+      font-weight:600;
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .controls{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin: 14px 0 18px;
+      align-items:center;
+    }
+
+    .search{
+      background:#fff;
+      border:2px solid rgba(170,155,230,.35);
+      border-radius:16px;
+      padding:10px 12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .search input{
+      border:none;
+      outline:none;
+      width:100%;
+      font-size:15px;
+      font-family:inherit;
+      color:var(--ink);
+      font-weight:600;
+    }
+
+    .search .icon{
+      color:var(--muted);
+      font-weight:900;
+    }
+
+    .dropdowns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    select{
+      height:44px;
+      padding:0 12px;
+      border-radius:16px;
+      border:2px solid rgba(170,155,230,.35);
+      background:#fff;
+      font-family:inherit;
+      font-weight:800;
+      color:var(--ink);
+      cursor:pointer;
+    }
+
+    .activities-scroll{
+      max-height:620px;
+      overflow-y:auto;
+      overflow-x:hidden;
+      padding-right:8px;
+      scroll-behavior:smooth;
+    }
+
+    .activities-scroll::-webkit-scrollbar{
+      width:10px;
+    }
+
+    .activities-scroll::-webkit-scrollbar-track{
+      background:rgba(42,34,90,.06);
+      border-radius:999px;
+    }
+
+    .activities-scroll::-webkit-scrollbar-thumb{
+      background:rgba(42,34,90,.22);
+      border-radius:999px;
+    }
+
+    .activities-scroll::-webkit-scrollbar-thumb:hover{
+      background:rgba(42,34,90,.32);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:16px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(42,34,90,.08);
+      border-radius:var(--radius-xl);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card h2{
+      margin:0 0 6px;
+      font-size:18px;
+      font-weight:900;
+    }
+
+    .meta-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin:10px 0 12px;
+    }
+
+    .pill{
+      background:rgba(241,237,255,.9);
+      border:1px solid rgba(42,34,90,.08);
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      color:var(--ink);
+    }
+
+    .section{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px dashed rgba(42,34,90,0.18);
+    }
+
+    .label{
+      font-size:12px;
+      font-weight:900;
+      color:rgba(42,34,90,.65);
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      margin:0 0 6px;
+    }
+
+    ul{
+      margin:0;
+      padding-left:18px;
+    }
+
+    li{
+      margin-bottom:6px;
+      font-size:14px;
+      line-height:1.35;
+      font-weight:600;
+      color:rgba(42,34,90,.88);
+    }
+
+    .note{
+      background:rgba(233,227,255,.55);
+      border:1px solid rgba(42,34,90,.10);
+      border-radius:16px;
+      padding:10px 12px;
+      color:rgba(42,34,90,.75);
+      font-size:13px;
+      font-weight:600;
+      margin-top:10px;
+    }
+
+    .footer{
+      margin-top:18px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      color:rgba(42,34,90,.65);
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .chatbot-toggle{
+      position:fixed;
+      bottom:24px;
+      right:24px;
+      width:60px;
+      height:60px;
+      border:none;
+      border-radius:50%;
+      background:#ffffff;
+      box-shadow:0 4px 12px rgba(0,0,0,.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      z-index:9999;
+    }
+
+    .chatbot-toggle:hover{
+      transform:scale(1.05);
+      box-shadow:0 14px 28px rgba(42,34,90,.22);
+    }
+
+    .chatbot-toggle .bubble{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+    }
+
+    .chatbot-window{
+      position:fixed;
+      bottom:115px;
+      right:24px;
+      width:340px;
+      max-width:calc(100vw - 32px);
+      height:460px;
+      background:#ffffff;
+      border-radius:22px;
+      box-shadow:0 18px 40px rgba(0,0,0,.18);
+      display:none;
+      flex-direction:column;
+      overflow:hidden;
+      z-index:9999;
+    }
+
+    .chatbot-window.open{
+      display:flex;
+    }
+
+    .chatbot-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 16px;
+      background:#e9e2f8;
+      font-weight:600;
+      color:#2a225a;
+    }
+
+    .chatbot-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .chatbot-title-icon{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:rgba(255,255,255,.22);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+    }
+
+    .chatbot-close{
+      background:transparent;
+      border:none;
+      color:#2a225a;
+      font-size:22px;
+      cursor:pointer;
+      line-height:1;
+    }
+
+    .chatbot-messages{
+      flex:1;
+      padding:14px;
+      overflow-y:auto;
+      background:#fff;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .message{
+      max-width:82%;
+      padding:10px 12px;
+      border-radius:16px;
+      font-size:14px;
+      line-height:1.45;
+      word-wrap:break-word;
+    }
+
+    .message.bot{
+      background:#f2efff;
+      color:#2a225a;
+      align-self:flex-start;
+      border-bottom-left-radius:6px;
+    }
+
+    .message.user{
+      background:#fce6d6;
+      color:#2a225a;
+      align-self:flex-end;
+      border-bottom-right-radius:6px;
+    }
+
+    .chatbot-input-area{
+      display:flex;
+      gap:8px;
+      padding:12px;
+      border-top:1px solid #eee;
+      background:#fff;
+    }
+
+    .chatbot-input{
+      flex:1;
+      border:1px solid #ddd;
+      border-radius:14px;
+      padding:12px 14px;
+      outline:none;
+      font-family:"Poppins",sans-serif;
+      font-size:14px;
+    }
+
+    .chatbot-input:focus{
+      border-color:#c9b8ff;
+    }
+
+    .chatbot-send{
+      border:none;
+      background:#e9e2f8;
+      color:#2a225a;
+      padding:0 16px;
+      border-radius:14px;
+      font-weight:600;
+      cursor:pointer;
+      font-family:"Poppins",sans-serif;
+    }
+
+    .chatbot-send:hover{
+      background:var(--accent-hover);
+    }
+
+    html.dark body{
+      background:#0f0d22;
+      color:#f3f2ff;
+    }
+
+    html.dark .app{
+      background:#141133;
+      box-shadow:0 12px 28px rgba(0,0,0,.45);
+    }
+
+    html.dark header{
+      background:rgba(20,17,51,.85);
+      border-bottom-color:rgba(255,255,255,.08);
+    }
+
+    html.dark .brand .logo{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.10);
+    }
+
+    html.dark .nav__icon svg{
+      fill:#f3f2ff;
+      opacity:.95;
+    }
+
+    html.dark .nav__icon:hover{
+      background:rgba(255,255,255,.07);
+      border-color:rgba(255,255,255,.10);
+    }
+
+    html.dark .nav__icon.is-active{
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.14);
+    }
+
+    html.dark .signin{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.18);
+      color:#f3f2ff;
+    }
+
+    html.dark .signin:hover{
+      background:rgba(255,255,255,.10);
+    }
+
+    html.dark main{
+      background:#1b1840;
+    }
+
+    html.dark .wrap{
+      background:#17143a;
+      border-color:rgba(196,180,255,.20);
+    }
+
+    html.dark .book-hero,
+    html.dark .info-card{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(196,180,255,.18);
+    }
+
+    html.dark .cover{
+      background:#141038;
+      border-color:rgba(196,180,255,.20);
+    }
+
+    html.dark .book-meta .by,
+    html.dark .small,
+    html.dark .footer{
+      color:rgba(243,242,255,.70);
+    }
+
+    html.dark .chip{
+      background:rgba(242,165,106,.16);
+      color:#ffd5bd;
+      border-color:rgba(242,165,106,.22);
+    }
+
+    html.dark .pill{
+      background:rgba(255,255,255,.08);
+      border-color:rgba(196,180,255,.18);
+      color:#f3f2ff;
+    }
+
+    html.dark .btn-soft{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.14);
+      color:#f3f2ff;
+    }
+
+    html.dark .btn-soft:hover{
+      background:rgba(255,255,255,.10);
+    }
+
+    html.dark .btn-accent{
+      background:#f2a56a;
+      color:#2b1f40;
+    }
+
+    html.dark .btn-accent:hover{
+      background:#eb9451;
+    }
+
+    html.dark .search{
+      background:#141038;
+      border-color:rgba(196,180,255,.28);
+    }
+
+    html.dark .search .icon{
+      color:rgba(243,242,255,.65);
+    }
+
+    html.dark .search input{
+      color:#f3f2ff;
+    }
+
+    html.dark .search input::placeholder{
+      color:rgba(243,242,255,.55);
+    }
+
+    html.dark select{
+      background:#141038;
+      border-color:rgba(196,180,255,.28);
+      color:#f3f2ff;
+    }
+
+    html.dark .activities-scroll::-webkit-scrollbar-track{
+      background:rgba(255,255,255,.08);
+    }
+
+    html.dark .activities-scroll::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,.22);
+    }
+
+    html.dark .activities-scroll::-webkit-scrollbar-thumb:hover{
+      background:rgba(255,255,255,.34);
+    }
+
+    html.dark .card{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(196,180,255,.18);
+    }
+
+    html.dark li{
+      color:rgba(243,242,255,.86);
+    }
+
+    html.dark .label{
+      color:rgba(243,242,255,.62);
+    }
+
+    html.dark .section{
+      border-top-color:rgba(243,242,255,.18);
+    }
+
+    html.dark .note{
+      background:rgba(255,255,255,.08);
+      border-color:rgba(196,180,255,.18);
+      color:rgba(243,242,255,.75);
+    }
+
+    html.dark .chatbot-toggle{
+      background:#1a173d;
+      box-shadow:0 10px 24px rgba(0,0,0,.45);
+    }
+
+    html.dark .chatbot-toggle .bubble{
+      background:#2a255f;
+    }
+
+    html.dark .chatbot-window{
+      background:#19163c;
+      box-shadow:0 18px 40px rgba(0,0,0,.42);
+    }
+
+    html.dark .chatbot-messages,
+    html.dark .chatbot-input-area{
+      background:#19163c;
+    }
+
+    html.dark .message.bot{
+      background:#2a2558;
+      color:#f3f2ff;
+    }
+
+    html.dark .message.user{
+      background:#4a3650;
+      color:#fff;
+    }
+
+    html.dark .chatbot-input{
+      background:#100e29;
+      border-color:#2f2b5d;
+      color:#f3f2ff;
+    }
+
+    @media (max-width: 980px){
+      .page-head{ grid-template-columns:1fr; }
+      .controls{ grid-template-columns:1fr; }
+      .dropdowns{ justify-content:flex-start; }
+      .grid{ grid-template-columns:1fr; }
+      .activities-scroll{ max-height:620px; }
+    }
+
+    @media(max-width:600px){
+      .chatbot-window{
+        right:12px;
+        bottom:100px;
+        width:calc(100vw - 24px);
+        height:420px;
+      }
+
+      .chatbot-toggle{
+        right:12px;
+        bottom:16px;
+        width:70px;
+        height:70px;
+      }
+
+      .activities-scroll{ max-height:520px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="assets/logo.png" alt="Little Story Lab logo">
+        </div>
+        <span class="brand-name">Little Story Lab</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__icon" href="index.html" aria-label="Home" title="Home" data-page="index">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2 3 10.4V21h6v-6h6v6h6V10.4L12 3.2Z"></path>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="library.html" data-page="library" title="Library">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-book-fill" viewBox="0 0 16 16">
+            <path d="M8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="activities.html" aria-label="Activities" title="Activities" data-page="activities">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-puzzle-fill" viewBox="0 0 16 16">
+            <path d="M3.112 3.645A1.5 1.5 0 0 1 4.605 2H7a.5.5 0 0 1 .5.5v.382c0 .696-.497 1.182-.872 1.469a.5.5 0 0 0-.115.118l-.012.025L6.5 4.5v.003l.003.01q.005.015.036.053a.9.9 0 0 0 .27.194C7.09 4.9 7.51 5 8 5c.492 0 .912-.1 1.19-.24a.9.9 0 0 0 .271-.194.2.2 0 0 0 .036-.054l.003-.01v-.008l-.012-.025a.5.5 0 0 0-.115-.118c-.375-.287-.872-.773-.872-1.469V2.5A.5.5 0 0 1 9 2h2.395a1.5 1.5 0 0 1 1.493 1.645L12.645 6.5h.237c.195 0 .42-.147.675-.48.21-.274.528-.52.943-.52.568 0 .947.447 1.154.862C15.877 6.807 16 7.387 16 8s-.123 1.193-.346 1.638c-.207.415-.586.862-1.154.862-.415 0-.733-.246-.943-.52-.255-.333-.48-.48-.675-.48h-.237l.243 2.855A1.5 1.5 0 0 1 11.395 14H9a.5.5 0 0 1-.5-.5v-.382c0-.696.497-1.182.872-1.469a.5.5 0 0 0 .115-.118l.012-.025.001-.006v-.003l-.003-.01a.2.2 0 0 0-.036-.053.9.9 0 0 0-.27-.194C8.91 11.1 8.49 11 8 11s-.912.1-1.19.24a.9.9 0 0 0-.271.194.2.2 0 0 0-.036.054l-.003.01v.002l.001.006.012.025c.016.027.05.068.115.118.375.287.872.773.872 1.469v.382a.5.5 0 0 1-.5.5H4.605a1.5 1.5 0 0 1-1.493-1.645L3.356 9.5h-.238c-.195 0-.42.147-.675.48-.21.274-.528.52-.943.52-.568 0-.947-.447-1.154-.862C.123 9.193 0 8.613 0 8s.123-1.193.346-1.638C.553 5.947.932 5.5 1.5 5.5c.415 0 .733.246.943.52.255.333.48.48.675.48h.238z"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="profile.html" aria-label="Profile" title="Profile" data-page="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.2 0-8 2.2-8 5v1h16v-1c0-2.8-3.8-5-8-5Z"></path>
+          </svg>
+        </a>
+      </nav>
+
+      <a class="signin" href="signin.html">Sign In</a>
+    </header>
+
+    <main>
+      <section class="wrap">
+        <section class="page-head">
+          <div class="book-hero">
+            <div class="cover" aria-label="Dear Zoo book cover">
+              <img src="assets/covers/dearzoo.jpg" alt="Dear Zoo book cover"
+                onerror="this.style.display='none'; this.parentElement.style.background='#2f2b6f'; this.parentElement.style.color='white'; this.parentElement.style.fontWeight='900'; this.parentElement.style.fontSize='14px'; this.parentElement.innerHTML='Book<br/>Cover';">
+            </div>
+
+            <div class="book-meta">
+              <h1>Dear Zoo</h1>
+              <p class="by">By Rod Campbell</p>
+
+              <div class="stars" aria-label="Rating 5 out of 5">
+                ★ ★ ★ ★ ★
+                <span style="color:rgba(42,34,90,.65); font-size:13px; font-weight:800;">(5.0)</span>
+              </div>
+
+              <div class="chips">
+                <span class="chip">Comm &amp; Lang</span>
+                <span class="chip">Literacy</span>
+                <span class="chip">2–4 yrs</span>
+                <span class="chip">Theme: Animals</span>
+              </div>
+
+              <div class="hero-actions">
+                <a class="btn-accent" href="#activities">Jump to Activities ↓</a>
+                <a class="btn-soft" href="library.html">← Back to Library</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="info-card">
+            <h3>Quick Teaching Focus</h3>
+            <p class="small">
+              This story is great for repetitive language, prediction, animal vocabulary, and early descriptive talk.
+              It also supports memory, listening, and simple sentence building.
+            </p>
+            <p class="small"><strong>Key language:</strong> “They sent me…”, “too big”, “too fierce”, “too grumpy”, “I wanted a pet”</p>
+            <p class="small"><strong>Ideal group size:</strong> Whole class read-aloud + short adult-led follow-up groups.</p>
+          </aside>
+        </section>
+
+        <section class="controls" aria-label="Activity controls">
+          <div class="search">
+            <span class="icon">🔎</span>
+            <input id="searchInput" type="text" placeholder="Search activities (e.g., animals, sorting, role play, sequencing)..." />
+          </div>
+
+          <div class="dropdowns">
+            <select id="ageFilter" aria-label="Filter by age">
+              <option value="all">Age: All</option>
+              <option value="2-3">2–3 yrs</option>
+              <option value="3-4">3–4 yrs</option>
+            </select>
+
+            <select id="eyfsFilter" aria-label="Filter by EYFS">
+              <option value="all">EYFS: All</option>
+              <option value="cl">Comm & Lang</option>
+              <option value="lit">Literacy</option>
+              <option value="maths">Maths</option>
+              <option value="ead">EAD</option>
+              <option value="pd">Physical Dev</option>
+              <option value="psed">PSED</option>
+            </select>
+          </div>
+        </section>
+
+        <section id="activities">
+          <div class="activities-scroll">
+            <div class="grid">
+              <article class="card activity" data-age="2-3 3-4" data-eyfs="cl lit">
+                <h2>1) “What Did the Zoo Send?” Prediction Game</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">EYFS: Literacy</span>
+                  <span class="pill">Age: 2–4</span>
+                  <span class="pill">Time: 10–15 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Children listen carefully and predict what might happen next.</li>
+                    <li>Children use simple descriptive language about animals.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Wrapped boxes or envelopes</li>
+                    <li>Animal toy figures or animal picture cards</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Pause before lifting each flap or revealing each box.</li>
+                    <li>Ask: “What do you think the zoo sent this time?”</li>
+                    <li>Encourage answers using words like big, small, tall, fierce, or funny.</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Differentiation:</strong> Offer a choice of two animals for support. Challenge children to explain why they made their prediction.</div>
+              </article>
+
+              <article class="card activity" data-age="2-3 3-4" data-eyfs="cl maths">
+                <h2>2) Animal Size Sorting</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: Maths</span>
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">Age: 2–4</span>
+                  <span class="pill">Time: 10 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Compare animals by size and use mathematical language.</li>
+                    <li>Talk about why an animal is too big, too tall, or too small.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Animal cards or toys of different sizes</li>
+                    <li>Sorting mats labelled big / medium / small</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Show children the animals from the story.</li>
+                    <li>Ask them to sort the animals by size.</li>
+                    <li>Model phrases like: “The elephant is too big” and “The frog is small.”</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Assessment:</strong> Notice who can compare size independently and who uses size vocabulary confidently.</div>
+              </article>
+
+              <article class="card activity" data-age="3-4" data-eyfs="lit cl">
+                <h2>3) Story Sequencing Cards</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: Literacy</span>
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">Age: 3–4</span>
+                  <span class="pill">Time: 15–20 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Retell the story in order using repeated phrases.</li>
+                    <li>Develop memory and understanding of story sequence.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Picture cards showing each animal in the story</li>
+                    <li>Simple first / next / last headings</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Mix up the story cards and ask children to place them in order.</li>
+                    <li>Retell together using “They sent me…”</li>
+                    <li>Finish with the final pet reveal and ask why it was the right pet.</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Differentiation:</strong> Use fewer cards for support or challenge children to retell independently.</div>
+              </article>
+
+              <article class="card activity" data-age="2-3 3-4" data-eyfs="ead cl">
+                <h2>4) Make a Pet in a Box</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: EAD</span>
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">Age: 2–4</span>
+                  <span class="pill">Time: 20 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Express ideas creatively through model making or collage.</li>
+                    <li>Talk about choice and describe a chosen pet.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Small boxes, paper, glue, crayons, animal craft materials</li>
+                    <li>Feathers, googly eyes, tissue paper, stickers</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Invite children to make the pet they would like the zoo to send.</li>
+                    <li>Place the pet inside a decorated box.</li>
+                    <li>Let children present their box and say: “The zoo sent me a…”</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Extension:</strong> Ask children to explain why their pet is a good choice.</div>
+              </article>
+
+              <article class="card activity" data-age="2-3 3-4" data-eyfs="pd cl">
+                <h2>5) Animal Action Movement Game</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: Physical Dev</span>
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">Age: 2–4</span>
+                  <span class="pill">Time: 10–15 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Move in different ways inspired by story animals.</li>
+                    <li>Follow instructions and link actions to vocabulary.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Animal action cards</li>
+                    <li>Open floor space or outdoor area</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Call out or show an animal from the story.</li>
+                    <li>Children move like that animal: stomp like an elephant, jump like a frog, roar like a lion.</li>
+                    <li>Add simple instructions such as stop, go, and freeze.</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Assessment:</strong> Observe coordination, listening, and ability to respond to action words.</div>
+              </article>
+
+              <article class="card activity" data-age="3-4" data-eyfs="psed cl">
+                <h2>6) Choosing the Best Pet Role Play</h2>
+                <div class="meta-row">
+                  <span class="pill">EYFS: PSED</span>
+                  <span class="pill">EYFS: Comm &amp; Lang</span>
+                  <span class="pill">Age: 3–4</span>
+                  <span class="pill">Time: 15–20 min</span>
+                </div>
+                <div class="section">
+                  <p class="label">Learning Intent</p>
+                  <ul>
+                    <li>Share preferences and listen to the ideas of others.</li>
+                    <li>Talk about which pet is suitable and why.</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">Resources</p>
+                  <ul>
+                    <li>Animal masks, picture cards, or puppets</li>
+                    <li>Simple role-play box or “zoo office” area</li>
+                  </ul>
+                </div>
+                <div class="section">
+                  <p class="label">How to Run It</p>
+                  <ul>
+                    <li>Set up a role-play zoo where one child asks for a pet.</li>
+                    <li>Another child or adult sends different animals one by one.</li>
+                    <li>Children explain why each animal is or is not the right pet.</li>
+                  </ul>
+                </div>
+                <div class="note"><strong>Challenge:</strong> Encourage full sentences such as “I do not want the lion because it is too fierce.”</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="footer">
+            <div>Little Story Lab • Dear Zoo</div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open chatbot">
+    <span class="bubble">💬</span>
+  </button>
+
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      <div class="chatbot-title">
+        <div class="chatbot-title-icon">🤖</div>
+        <span>Story Lab Assistant</span>
+      </div>
+      <button class="chatbot-close" id="chatbotClose" aria-label="Close chatbot">&times;</button>
+    </div>
+
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="message bot">
+        Hi! I’m the Story Lab Assistant. Ask me about EYFS activities, books, or lesson ideas.
+      </div>
+    </div>
+
+    <div class="chatbot-input-area">
+      <input
+        type="text"
+        class="chatbot-input"
+        id="chatbotInput"
+        placeholder="Ask something..."
+      />
+      <button class="chatbot-send" id="chatbotSend">Send</button>
+    </div>
+  </div>
+
+  <script>
+    (function setActiveNav(){
+      const file = window.location.pathname.split("/").pop() || "index.html";
+      const map = {
+        "index.html": "index",
+        "library.html": "library",
+        "activities.html": "activities",
+        "profile.html": "profile",
+        "signin.html": "signin",
+        "dearzoo-activity.html": "library"
+      };
+      const current = map[file] || "index";
+
+      document.querySelectorAll(".nav__icon").forEach(a => {
+        a.classList.remove("is-active");
+        if (a.dataset.page === current) a.classList.add("is-active");
+      });
+    })();
+
+    const searchInput = document.getElementById("searchInput");
+    const ageFilter = document.getElementById("ageFilter");
+    const eyfsFilter = document.getElementById("eyfsFilter");
+    const cards = Array.from(document.querySelectorAll(".activity"));
+
+    function applyFilters(){
+      const q = searchInput.value.trim().toLowerCase();
+      const age = ageFilter.value;
+      const eyfs = eyfsFilter.value;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const ages = card.dataset.age || "";
+        const eyfsTags = card.dataset.eyfs || "";
+
+        const matchesSearch = !q || text.includes(q);
+        const matchesAge = (age === "all") || ages.includes(age);
+        const matchesEyfs = (eyfs === "all") || eyfsTags.includes(eyfs);
+
+        card.style.display = (matchesSearch && matchesAge && matchesEyfs) ? "block" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    ageFilter.addEventListener("change", applyFilters);
+    eyfsFilter.addEventListener("change", applyFilters);
+
+    const chatbotToggle = document.getElementById("chatbotToggle");
+    const chatbotWindow = document.getElementById("chatbotWindow");
+    const chatbotClose = document.getElementById("chatbotClose");
+    const chatbotInput = document.getElementById("chatbotInput");
+    const chatbotSend = document.getElementById("chatbotSend");
+    const chatbotMessages = document.getElementById("chatbotMessages");
+
+    chatbotToggle.addEventListener("click", () => {
+      chatbotWindow.classList.toggle("open");
+      if (chatbotWindow.classList.contains("open")) {
+        chatbotInput.focus();
+      }
+    });
+
+    chatbotClose.addEventListener("click", () => {
+      chatbotWindow.classList.remove("open");
+    });
+
+    function addMessage(text, sender) {
+      const message = document.createElement("div");
+      message.classList.add("message", sender);
+      message.textContent = text;
+      chatbotMessages.appendChild(message);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function getPrototypeReply(userMessage) {
+      const msg = userMessage.toLowerCase();
+
+      if (msg.includes("hello") || msg.includes("hi")) {
+        return "Hello! How can I help with your Little Story Lab activities today?";
+      }
+
+      if (msg.includes("eyfs")) {
+        return "Little Story Lab supports EYFS learning through story-based activities linked to communication, literacy, creativity, maths, and personal development.";
+      }
+
+      if (msg.includes("activity") || msg.includes("activities")) {
+        return "You can explore activities like prediction games, animal sorting, sequencing, craft, movement, and role play.";
+      }
+
+      if (msg.includes("book") || msg.includes("story")) {
+        return "Storybooks like Dear Zoo are great for repeated language, animal vocabulary, prediction, and retelling.";
+      }
+
+      if (msg.includes("lesson") || msg.includes("plan")) {
+        return "A simple lesson idea could include: read the story aloud, pause for predictions, complete a hands-on activity, and end with a discussion or retell.";
+      }
+
+      if (msg.includes("phonics")) {
+        return "You could link Dear Zoo to phonics by listening for initial sounds in animal names like l for lion or f for frog.";
+      }
+
+      return "That’s a great question. This is a prototype chatbot for now, so you can later connect it to a real AI system or backend.";
+    }
+
+    function sendMessage() {
+      const userText = chatbotInput.value.trim();
+      if (!userText) return;
+
+      addMessage(userText, "user");
+      chatbotInput.value = "";
+
+      setTimeout(() => {
+        const reply = getPrototypeReply(userText);
+        addMessage(reply, "bot");
+      }, 500);
+    }
+
+    chatbotSend.addEventListener("click", sendMessage);
+
+    chatbotInput.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>

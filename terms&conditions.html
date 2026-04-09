@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms & Conditions – Little Story Lab</title>
+
+<script>
+  (function () {
+    const MODE_KEY = "lsl_mode";
+    const saved = localStorage.getItem(MODE_KEY) || "light";
+    if (saved === "dark") document.documentElement.classList.add("dark");
+  })();
+</script>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      margin:0;
+      font-family:"Poppins", system-ui, sans-serif;
+      background:#ece9fb;
+      color:#2a225a;
+    }
+
+    .container{
+      width:min(95vw, 1360px);
+  margin:24px auto;
+  background:var(--surface);
+  border-radius:22px;
+  box-shadow:0 12px 28px rgba(0,0,0,.1);
+  overflow:hidden;
+  transition: background .2s ease, box-shadow .2s ease;
+    }
+
+    h1{
+      font-size:36px;
+      margin-bottom:10px;
+    }
+
+    h2{
+      margin-top:30px;
+      font-size:22px;
+    }
+
+    p{
+      line-height:1.7;
+      font-size:16px;
+      color:#4a427a;
+    }
+
+    .back{
+      margin-top:30px;
+      display:inline-block;
+      text-decoration:none;
+      font-weight:700;
+      color:#f2a56a;
+    }
+
+   
+html.dark body{
+  background:#0f0d22;
+  color:#f3f2ff;
+}
+
+html.dark .container{
+  background:#141133;
+  box-shadow:0 12px 28px rgba(0,0,0,.45);
+}
+
+
+html.dark h1,
+html.dark h2{
+  color:#f3f2ff;
+}
+
+
+html.dark p{
+  color:rgba(243,242,255,.72);
+}
+
+
+html.dark .back{
+  color:#f2a56a;
+}
+html.dark .back:hover{
+  color:#eb9451;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Terms & Conditions</h1>
+    <p>
+      Welcome to Little Story Lab. By creating an account, you agree to the following
+      terms and conditions.
+    </p>
+
+    <h2>1. Use of the Platform</h2>
+    <p>
+      Little Story Lab is designed to support early years educators with story-based
+      learning resources. Content is for educational use only.
+    </p>
+
+    <h2>2. User Accounts</h2>
+    <p>
+      You are responsible for maintaining the confidentiality of your account details
+      and ensuring all information provided is accurate.
+    </p>
+
+    <h2>3. Content Ownership</h2>
+    <p>
+      All materials, lesson plans, and activities remain the intellectual property
+      of Little Story Lab unless otherwise stated.
+    </p>
+
+    <h2>4. Changes to Terms</h2>
+    <p>
+      We may update these terms from time to time. Continued use of the platform
+      indicates acceptance of any changes.
+    </p>
+
+    <a class="back" href="signin.html">← Back to Sign In</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>More Like The Family Book • Little Story Lab</title>
+
+  <script>
+    (function () {
+      const MODE_KEY = "lsl_mode";
+      const saved = localStorage.getItem(MODE_KEY) || "light";
+      if (saved === "dark") document.documentElement.classList.add("dark");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-page:#ece9fb;
+      --surface:#ffffff;
+
+      --panel:#f6f3ff;
+      --panel-2:#f7f6fb;
+
+      --ink:#2a225a;
+      --muted:#6b62a3;
+
+      --outline:rgba(42,34,90,.14);
+
+      --icon-bg:#f1edff;
+      --active-bg:#e9e3ff;
+
+      --chip:#ffe7d6;
+      --chip-text:#5a3a1f;
+
+      --mint:#cff3ee;
+      --mint-text:#1e2a3a;
+
+      --accent:#f2a56a;
+      --accent-hover:#eb9451;
+
+      --radius-xl:22px;
+      --radius-lg:18px;
+      --radius-md:14px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg-page);
+      color:var(--ink);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .app{
+      width:min(95vw, 1360px);
+      margin:24px auto;
+      background:var(--surface);
+      border-radius:22px;
+      box-shadow:0 12px 28px rgba(0,0,0,.1);
+      overflow:hidden;
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+
+    header{
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 22px;
+      border-bottom:1px solid rgba(0,0,0,.06);
+      background:rgba(255,255,255,.75);
+      position:relative;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .brand .logo{
+      width:32px;
+      height:32px;
+      border-radius:10px;
+      background:var(--icon-bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      flex-shrink:0;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .brand .logo img{
+      width:100% !important;
+      height:100% !important;
+      object-fit:contain;
+      display:block;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      font-size:22px;
+    }
+
+    .nav{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+
+    .nav__icon{
+      width:54px;
+      height:44px;
+      border-radius:16px;
+      border:1px solid transparent;
+      background:transparent;
+      display:grid;
+      place-items:center;
+      text-decoration:none;
+      cursor:pointer;
+      transition: background .2s ease, border-color .2s ease, filter .2s ease;
+    }
+
+    .nav__icon svg{
+      width:24px;
+      height:24px;
+      fill:var(--ink);
+      opacity:.95;
+      transition: fill .2s ease, opacity .2s ease;
+    }
+
+    .nav__icon:hover{
+      background:var(--icon-bg);
+      border-color:rgba(42,34,90,.08);
+    }
+
+    .nav__icon.is-active{
+      background:var(--active-bg);
+      border-color:rgba(42,34,90,.10);
+    }
+
+    .signin{
+      padding:10px 16px;
+      border-radius:16px;
+      border:2px solid rgba(42,34,90,.18);
+      background:#fff;
+      font-weight:600;
+      text-decoration:none;
+      color:var(--ink);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .signin:hover{
+      background:rgba(241,237,255,.55);
+    }
+
+    main{
+      padding:22px;
+      background:var(--panel-2);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1px solid rgba(42,34,90,.10);
+      border-radius:var(--radius-xl);
+      padding:18px;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .panel h2{
+      margin:4px 0 10px;
+      font-size:24px;
+      letter-spacing:-0.2px;
+    }
+
+    .sub{
+      margin:0 0 14px;
+      color:rgba(42,34,90,.75);
+      font-size:14px;
+      line-height:1.4;
+    }
+
+    .miniCard{
+      display:grid;
+      grid-template-columns: 92px 1fr;
+      gap:12px;
+      padding:12px;
+      border-radius:18px;
+      background:#fff;
+      border:1px solid rgba(42,34,90,.10);
+    }
+
+    .coverMini{
+      width:92px;
+      height:120px;
+      border-radius:16px;
+      overflow:hidden;
+      background:#3b2f77;
+      display:grid;
+      place-items:center;
+    }
+
+    .coverMini img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .miniTitle{
+      margin:0;
+      font-size:16px;
+      line-height:1.2;
+      font-weight:800;
+      color:var(--ink);
+    }
+
+    .miniMeta{
+      margin:6px 0 10px;
+      color:rgba(42,34,90,.70);
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .chip{
+      padding:8px 10px;
+      border-radius:999px;
+      background:var(--chip);
+      color:var(--chip-text);
+      font-weight:700;
+      font-size:12px;
+      border:1px solid rgba(0,0,0,.05);
+      cursor:pointer;
+      user-select:none;
+    }
+
+    .chip.on{
+      outline:3px solid rgba(0,0,0,.06);
+      filter:saturate(1.05);
+    }
+
+    .divider{
+      height:1px;
+      background:rgba(42,34,90,.12);
+      margin:14px 0;
+    }
+
+    .btnrow{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .btn{
+      flex:1;
+      height:40px;
+      border:none;
+      border-radius:14px;
+      background:rgba(255,255,255,.85);
+      border:1px solid rgba(42,34,90,.14);
+      color:var(--ink);
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .btn.primary{
+      background:var(--mint);
+      border-color:transparent;
+    }
+
+    .headerline{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      padding:6px 2px 12px;
+    }
+
+    .headerline h1{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-0.2px;
+    }
+
+    .hint{
+      margin:6px 0 0;
+      color:rgba(42,34,90,.75);
+      font-size:14px;
+      max-width:62ch;
+      line-height:1.4;
+    }
+
+    .search{
+      background:#fff;
+      border:2px solid rgba(42,34,90,.16);
+      border-radius:18px;
+      height:58px;
+      display:flex;
+      align-items:center;
+      padding:0 16px;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .search .icon{
+      font-size:22px;
+      color:rgba(42,34,90,.55);
+      width:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .search input{
+      border:none;
+      outline:none;
+      width:100%;
+      font-size:16px;
+      color:var(--ink);
+      background:transparent;
+      font-family:inherit;
+    }
+
+    .search input::placeholder{
+      color:rgba(42,34,90,.45);
+    }
+
+    .results-scroll{
+      max-height:620px;
+      max-height:calc(100vh - 280px);
+      overflow-y:auto;
+      padding-right:8px;
+    }
+
+    .results-scroll::-webkit-scrollbar{
+      width:10px;
+    }
+
+    .results-scroll::-webkit-scrollbar-thumb{
+      background:rgba(42,34,90,.18);
+      border-radius:10px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:14px;
+    }
+
+    .storyCard{
+      background:#f7f6fb;
+      border:1px solid rgba(42,34,90,.10);
+      border-radius:var(--radius-xl);
+      padding:14px;
+      display:grid;
+      grid-template-columns: 130px 1fr;
+      gap:14px;
+      min-height:200px;
+    }
+
+    .storyCover{
+      width:130px;
+      height:170px;
+      border-radius:18px;
+      overflow:hidden;
+      background:#3b2f77;
+    }
+
+    .storyCover img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .storyTitle{
+      margin:2px 0 4px;
+      font-size:20px;
+      font-weight:900;
+      line-height:1.1;
+    }
+
+    .storyAuthor{
+      margin:0 0 10px;
+      font-size:13px;
+      color:rgba(42,34,90,.75);
+      font-weight:600;
+    }
+
+    .why{
+      margin:0 0 10px;
+      font-size:13px;
+      color:rgba(42,34,90,.78);
+      line-height:1.35;
+      max-height:52px;
+      overflow:hidden;
+    }
+
+    .tagrow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:10px;
+    }
+
+    .tag{
+      padding:8px 10px;
+      border-radius:999px;
+      background:var(--chip);
+      color:var(--chip-text);
+      font-weight:800;
+      font-size:12px;
+      border:1px solid rgba(0,0,0,.05);
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-top:auto;
+    }
+
+    .pill{
+      flex:1;
+      height:40px;
+      border:none;
+      border-radius:14px;
+      background:var(--mint);
+      color:rgba(42,34,90,.95);
+      font-weight:900;
+      cursor:pointer;
+    }
+
+    .chatbot-toggle{
+      position:fixed;
+      bottom:24px;
+      right:24px;
+      width:60px;
+      height:60px;
+      border:none;
+      border-radius:50%;
+      background:#ffffff;
+      box-shadow:0 4px 12px rgba(0,0,0,.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      z-index:9998;
+    }
+
+    .chatbot-toggle:hover{
+      transform:scale(1.05);
+      box-shadow:0 14px 28px rgba(42,34,90,.22);
+    }
+
+    .chatbot-toggle .bubble{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+    }
+
+    .chatbot-window{
+      position:fixed;
+      bottom:115px;
+      right:24px;
+      width:340px;
+      max-width:calc(100vw - 32px);
+      height:460px;
+      background:#ffffff;
+      border-radius:22px;
+      box-shadow:0 18px 40px rgba(0,0,0,.18);
+      display:none;
+      flex-direction:column;
+      overflow:hidden;
+      z-index:9999;
+    }
+
+    .chatbot-window.open{
+      display:flex;
+    }
+
+    .chatbot-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 16px;
+      background:#e9e2f8;
+      font-weight:600;
+      color:#2a225a;
+    }
+
+    .chatbot-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .chatbot-title-icon{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:rgba(255,255,255,.22);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+    }
+
+    .chatbot-close{
+      background:transparent;
+      border:none;
+      color:#2a225a;
+      font-size:22px;
+      cursor:pointer;
+      line-height:1;
+    }
+
+    .chatbot-messages{
+      flex:1;
+      padding:14px;
+      overflow-y:auto;
+      background:#fff;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .message{
+      max-width:82%;
+      padding:10px 12px;
+      border-radius:16px;
+      font-size:14px;
+      line-height:1.45;
+      word-wrap:break-word;
+    }
+
+    .message.bot{
+      background:#f2efff;
+      color:#2a225a;
+      align-self:flex-start;
+      border-bottom-left-radius:6px;
+    }
+
+    .message.user{
+      background:#fce6d6;
+      color:#2a225a;
+      align-self:flex-end;
+      border-bottom-right-radius:6px;
+    }
+
+    .chatbot-input-area{
+      display:flex;
+      gap:8px;
+      padding:12px;
+      border-top:1px solid #eee;
+      background:#fff;
+    }
+
+    .chatbot-input{
+      flex:1;
+      border:1px solid #ddd;
+      border-radius:14px;
+      padding:12px 14px;
+      outline:none;
+      font-family:"Poppins",sans-serif;
+      font-size:14px;
+    }
+
+    .chatbot-input:focus{
+      border-color:#c9b8ff;
+    }
+
+    .chatbot-send{
+      border:none;
+      background:#e9e2f8;
+      color:#2a225a;
+      padding:0 16px;
+      border-radius:14px;
+      font-weight:600;
+      cursor:pointer;
+      font-family:"Poppins",sans-serif;
+    }
+
+    .chatbot-send:hover{
+      background:var(--accent-hover);
+    }
+
+    html.dark body{
+      background:#0f0d22;
+      color:#f3f2ff;
+    }
+
+    html.dark .app{
+      background:#141133;
+      box-shadow:0 12px 28px rgba(0,0,0,.45);
+    }
+
+    html.dark header{
+      background:rgba(20,17,51,.85);
+      border-bottom-color:rgba(255,255,255,.08);
+    }
+
+    html.dark .brand .logo{
+      background:rgba(255,255,255,.06);
+    }
+
+    html.dark main{
+      background:#1b1840;
+      color:#f3f2ff;
+    }
+
+    html.dark .nav__icon:hover{
+      background:rgba(255,255,255,.07);
+      border-color:rgba(255,255,255,.10);
+    }
+
+    html.dark .nav__icon.is-active{
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.14);
+    }
+
+    html.dark .nav__icon svg{
+      fill:#f3f2ff;
+      opacity:.95;
+    }
+
+    html.dark .signin{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.18);
+      color:#f3f2ff;
+    }
+
+    html.dark .signin:hover{
+      background:rgba(255,255,255,.10);
+    }
+
+    html.dark .panel{
+      background:#17143a;
+      border-color:rgba(196,180,255,.22);
+    }
+
+    html.dark .sub,
+    html.dark .hint,
+    html.dark .storyAuthor,
+    html.dark .why,
+    html.dark .miniMeta{
+      color:rgba(243,242,255,.72);
+    }
+
+    html.dark .search{
+      background:#17143a;
+      border-color:rgba(196,180,255,.28);
+    }
+
+    html.dark .search .icon{
+      color:rgba(243,242,255,.70);
+    }
+
+    html.dark .search input{
+      color:#f3f2ff;
+    }
+
+    html.dark .search input::placeholder{
+      color:rgba(243,242,255,.55);
+    }
+
+    html.dark .storyCard{
+      background:#17143a;
+      border-color:rgba(196,180,255,.22);
+      box-shadow:0 10px 22px rgba(0,0,0,.35);
+    }
+
+    html.dark .btn{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.14);
+      color:#f3f2ff;
+    }
+
+    html.dark .btn.primary{
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.10);
+    }
+
+    html.dark .results-scroll::-webkit-scrollbar-thumb{
+      background:rgba(243,242,255,.22);
+    }
+
+    html.dark .chatbot-toggle{
+      background:#1a173d;
+      box-shadow:0 10px 24px rgba(0,0,0,.45);
+    }
+
+    html.dark .chatbot-toggle .bubble{
+      background:#2a255f;
+    }
+
+    html.dark .chatbot-window{
+      background:#19163c;
+      box-shadow:0 18px 40px rgba(0,0,0,.42);
+    }
+
+    html.dark .chatbot-messages,
+    html.dark .chatbot-input-area{
+      background:#19163c;
+    }
+
+    html.dark .message.bot{
+      background:#2a2558;
+      color:#f3f2ff;
+    }
+
+    html.dark .message.user{
+      background:#4a3650;
+      color:#fff;
+    }
+
+    html.dark .chatbot-input{
+      background:#100e29;
+      border-color:#2f2b5d;
+      color:#f3f2ff;
+    }
+
+    @media (max-width: 980px){
+      .layout{ grid-template-columns: 1fr; }
+      .cards{ grid-template-columns: 1fr; }
+      .results-scroll{ max-height: calc(100vh - 320px); }
+    }
+
+    @media(max-width:600px){
+      .chatbot-window{
+        right:12px;
+        bottom:100px;
+        width:calc(100vw - 24px);
+        height:420px;
+      }
+
+      .chatbot-toggle{
+        right:12px;
+        bottom:16px;
+        width:70px;
+        height:70px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="assets/logo.png" alt="Little Story Lab logo">
+        </div>
+        <span class="brand-name">Little Story Lab</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__icon" href="index.html" aria-label="Home" title="Home" data-page="index">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2 3 10.4V21h6v-6h6v6h6V10.4L12 3.2Z"></path>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="library.html" data-page="library" title="Library">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-book-fill" viewBox="0 0 16 16">
+            <path d="M8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="activities.html" aria-label="Activities" title="Activities" data-page="activities">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-puzzle-fill" viewBox="0 0 16 16">
+            <path d="M3.112 3.645A1.5 1.5 0 0 1 4.605 2H7a.5.5 0 0 1 .5.5v.382c0 .696-.497 1.182-.872 1.469a.5.5 0 0 0-.115.118l-.012.025L6.5 4.5v.003l.003.01q.005.015.036.053a.9.9 0 0 0 .27.194C7.09 4.9 7.51 5 8 5c.492 0 .912-.1 1.19-.24a.9.9 0 0 0 .271-.194.2.2 0 0 0 .036-.054l.003-.01v-.008l-.012-.025a.5.5 0 0 0-.115-.118c-.375-.287-.872-.773-.872-1.469V2.5A.5.5 0 0 1 9 2h2.395a1.5 1.5 0 0 1 1.493 1.645L12.645 6.5h.237c.195 0 .42-.147.675-.48.21-.274.528-.52.943-.52.568 0 .947.447 1.154.862C15.877 6.807 16 7.387 16 8s-.123 1.193-.346 1.638c-.207.415-.586.862-1.154.862-.415 0-.733-.246-.943-.52-.255-.333-.48-.48-.675-.48h-.237l.243 2.855A1.5 1.5 0 0 1 11.395 14H9a.5.5 0 0 1-.5-.5v-.382c0-.696.497-1.182.872-1.469a.5.5 0 0 0 .115-.118l.012-.025.001-.006v-.003l-.003-.01a.2.2 0 0 0-.036-.053.9.9 0 0 0-.27-.194C8.91 11.1 8.49 11 8 11s-.912.1-1.19.24a.9.9 0 0 0-.271.194.2.2 0 0 0-.036.054l-.003.01v.002l.001.006.012.025c.016.027.05.068.115.118.375.287.872.773.872 1.469v.382a.5.5 0 0 1-.5.5H4.605a1.5 1.5 0 0 1-1.493-1.645L3.356 9.5h-.238c-.195 0-.42.147-.675.48-.21.274-.528.52-.943.52-.568 0-.947-.447-1.154-.862C.123 9.193 0 8.613 0 8s.123-1.193.346-1.638C.553 5.947.932 5.5 1.5 5.5c.415 0 .733.246.943.52.255.333.48.48.675.48h.238z"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="profile.html" aria-label="Profile" title="Profile" data-page="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.2 0-8 2.2-8 5v1h16v-1c0-2.8-3.8-5-8-5Z"></path>
+          </svg>
+        </a>
+      </nav>
+
+      <a class="signin" href="signin.html">Sign In</a>
+    </header>
+
+    <main>
+      <div class="layout">
+        <aside class="panel">
+          <h2>More Like This</h2>
+          <p class="sub">You’re viewing recommendations similar to <strong>The Family Book</strong>. Use the chips to refine what “similar” means.</p>
+
+          <div class="miniCard">
+            <div class="coverMini">
+              <img src="assets/covers/the-family-book.jpg" alt="The Family Book cover"
+                onerror="this.remove(); this.parentElement.textContent='The Family Book';" />
+            </div>
+            <div>
+              <p class="miniTitle">The Family Book</p>
+              <p class="miniMeta">By Todd Parr</p>
+              <div class="chips" id="baseChips"></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="sub" style="margin-bottom:10px;"><strong>Refine similarity</strong></p>
+          <div class="chips" id="refineChips"></div>
+
+          <div class="btnrow">
+            <button class="btn" id="clearBtn">Clear</button>
+            <button class="btn primary" id="applyBtn">Apply</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <button class="btn" onclick="window.location.href='library.html'">← Back to Library</button>
+        </aside>
+
+        <section>
+          <div class="headerline">
+            <div>
+              <h1>Because you liked The Family Book</h1>
+              <p class="hint">These storybooks match similar EYFS focus areas and themes such as <strong>PSED</strong>, <strong>Comm &amp; Lang</strong>, <strong>Family</strong>, <strong>belonging</strong>, <strong>diversity</strong>, and <strong>inclusion</strong>.</p>
+            </div>
+          </div>
+
+          <div class="search">
+            <span class="icon">🔎</span>
+            <input id="searchInput" type="text" placeholder="Search similar storybooks (e.g., family, belonging, inclusion, diversity)..." />
+          </div>
+
+          <div class="results-scroll">
+            <section class="cards" id="results"></section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open chatbot">
+    <span class="bubble">💬</span>
+  </button>
+
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      <div class="chatbot-title">
+        <div class="chatbot-title-icon">🤖</div>
+        <span>Story Lab Assistant</span>
+      </div>
+      <button class="chatbot-close" id="chatbotClose" aria-label="Close chatbot">&times;</button>
+    </div>
+
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="message bot">
+        Hi! I’m the Story Lab Assistant. Ask me about EYFS activities, books, or lesson ideas.
+      </div>
+    </div>
+
+    <div class="chatbot-input-area">
+      <input
+        type="text"
+        class="chatbot-input"
+        id="chatbotInput"
+        placeholder="Ask something..."
+      />
+      <button class="chatbot-send" id="chatbotSend">Send</button>
+    </div>
+  </div>
+
+  <script>
+    (function setActiveNav(){
+      const file = window.location.pathname.split("/").pop() || "index.html";
+      const pageMap = {
+        "index.html": "index",
+        "library.html": "library",
+        "activities.html": "activities",
+        "profile.html": "profile",
+        "signin.html": "signin",
+        "more-like-familybook.html": "library"
+      };
+      const current = pageMap[file] || "index";
+      document.querySelectorAll(".nav__icon").forEach(a => {
+        a.classList.remove("is-active");
+        if (a.dataset.page === current) a.classList.add("is-active");
+      });
+    })();
+
+    const base = {
+      title: "The Family Book",
+      tags: ["PSED", "Comm & Lang"],
+      themes: ["Family"],
+      age: "2-5"
+    };
+
+    const baseChipsEl = document.getElementById("baseChips");
+    [...base.tags, ...base.themes, "2–5 yrs"].forEach(t => {
+      const el = document.createElement("span");
+      el.className = "chip";
+      el.textContent = t;
+      baseChipsEl.appendChild(el);
+    });
+
+    const books = [
+      {
+        id: 1,
+        title: "Monkey Puzzle",
+        author: "Julia Donaldson",
+        cover: "assets/covers/monkey-puzzle.jpg",
+        tags: ["PSED","Comm & Lang"],
+        themes: ["Family"],
+        age: "3-4",
+        why: "A strong match because it explores family connection, reassurance, and belonging through a simple engaging story.",
+        activitiesPage: "monkeypuzzle-activity.html",
+        moreLikePage: "more-like-monkey-puzzle.html",
+        extraKeywords: ["Belonging","Family Bonds","Discussion"]
+      },
+      {
+        id: 7,
+        title: "Owl Babies",
+        author: "Martin Waddell",
+        cover: "assets/covers/owl-babies.jpg",
+        tags: ["PSED","Comm & Lang"],
+        themes: ["Family"],
+        age: "2-5",
+        why: "A very close match for family bonds, separation, reassurance, and talking about love and belonging.",
+        activitiesPage: "owlbabies-activity.html",
+        moreLikePage: "more-like-owlbabies.html",
+        extraKeywords: ["Belonging","Family Bonds","Reassurance"]
+      },
+      {
+        id: 2,
+        title: "Elmer",
+        author: "David McKee",
+        cover: "assets/covers/elmer.jpg",
+        tags: ["PSED","Comm & Lang"],
+        themes: ["Feelings"],
+        age: "3-4",
+        why: "Links well through inclusion, identity, belonging, and celebrating differences in a positive way.",
+        activitiesPage: "elmer-activity.html",
+        moreLikePage: "more-like-elmer.html",
+        extraKeywords: ["Inclusion","Diversity","Identity"]
+      },
+      {
+        id: 5,
+        title: "The Colour Monster",
+        author: "Anna Llenas",
+        cover: "assets/covers/the-colour-monster.jpg",
+        tags: ["PSED","Comm & Lang"],
+        themes: ["Feelings"],
+        age: "3-5",
+        why: "Supports emotional understanding and discussion, which pairs well with talking about family relationships and belonging.",
+        activitiesPage: "thecolour-monster-activity.html",
+        moreLikePage: "more-like-colourmonster.html",
+        extraKeywords: ["Feelings","Discussion","Self-Awareness"]
+      },
+      {
+        id: 8,
+        title: "The Singing Mermaid",
+        author: "Julia Donaldson",
+        cover: "assets/covers/the-singing-mermaid.jpg",
+        tags: ["Comm & Lang","PSED"],
+        themes: ["Feelings"],
+        age: "3-5",
+        why: "Encourages children to discuss emotions, relationships, and how characters feel in different situations.",
+        activitiesPage: "singingmermaid-activity.html",
+        moreLikePage: "more-like-mermaid.html",
+        extraKeywords: ["Feelings","Relationships","Discussion"]
+      },
+      {
+        id: 3,
+        title: "Dear Zoo",
+        author: "Rod Campbell",
+        cover: "assets/covers/dearzoo.jpg",
+        tags: ["Comm & Lang","Literacy"],
+        themes: ["Feelings"],
+        age: "0-3",
+        why: "A simpler option that still supports communication, preferences, and discussion through clear repeated language.",
+        activitiesPage: "dearzoo-activity.html",
+        moreLikePage: "more-like-dearzoo.html",
+        extraKeywords: ["Language","Preferences","Simple Text"]
+      },
+      {
+        id: 4,
+        title: "The Gruffalo",
+        author: "Julia Donaldson",
+        cover: "assets/covers/thegruffalo.jpg",
+        tags: ["Literacy","PSED"],
+        themes: ["Feelings"],
+        age: "3-5",
+        why: "Not as closely linked to family, but still useful for discussing relationships, confidence, and character feelings.",
+        activitiesPage: "the-gruffalo-activity.html",
+        moreLikePage: "more-like-gruffalo.html",
+        extraKeywords: ["Confidence","Feelings","Story Discussion"]
+      }
+    ];
+
+    const refineOptions = [
+      "PSED","Comm & Lang","Literacy","Physical Dev",
+      "Family","Feelings","Belonging","Inclusion","Diversity","Discussion",
+      "Age 0–3","Age 2–5","Age 3–4","Age 3–5","Age 4–5"
+    ];
+
+    const activeRefinements = new Set(["PSED","Comm & Lang","Family","Belonging","Inclusion","Diversity"]);
+
+    const refineChipsEl = document.getElementById("refineChips");
+    function renderRefineChips(){
+      refineChipsEl.innerHTML = "";
+      refineOptions.forEach(opt => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip" + (activeRefinements.has(opt) ? " on" : "");
+        chip.textContent = opt;
+        chip.onclick = () => {
+          if (activeRefinements.has(opt)) activeRefinements.delete(opt);
+          else activeRefinements.add(opt);
+          renderRefineChips();
+        };
+        refineChipsEl.appendChild(chip);
+      });
+    }
+    renderRefineChips();
+
+    const resultsEl = document.getElementById("results");
+    const searchInput = document.getElementById("searchInput");
+
+    function matches(book, q){
+      const hay = [
+        book.title, book.author, book.why,
+        ...(book.tags||[]),
+        ...(book.themes||[]),
+        ...(book.extraKeywords||[]),
+        book.age
+      ].join(" ").toLowerCase();
+      return hay.includes(q.toLowerCase());
+    }
+
+    function passesRefinements(book){
+      if (activeRefinements.size === 0) return true;
+
+      const bookSet = new Set([
+        ...(book.tags||[]),
+        ...(book.themes||[]),
+        ...(book.extraKeywords||[])
+      ]);
+
+      const ageMap = {
+        "0-3":"Age 0–3",
+        "2-5":"Age 2–5",
+        "3-4":"Age 3–4",
+        "3-5":"Age 3–5",
+        "4-5":"Age 4–5"
+      };
+
+      for (const r of activeRefinements){
+        if (bookSet.has(r)) return true;
+        if (ageMap[book.age] === r) return true;
+      }
+      return false;
+    }
+
+    function render(){
+      const q = searchInput.value.trim();
+      const filtered = books
+        .filter(b => (q ? matches(b, q) : true))
+        .filter(passesRefinements);
+
+      resultsEl.innerHTML = "";
+
+      filtered.forEach(book => {
+        const card = document.createElement("article");
+        card.className = "storyCard";
+
+        const cover = document.createElement("div");
+        cover.className = "storyCover";
+        cover.innerHTML = `
+          <img src="${book.cover}" alt="${book.title} cover"
+               onerror="this.remove(); this.parentElement.textContent='${book.title}';" />
+        `;
+
+        const right = document.createElement("div");
+        right.innerHTML = `
+          <h3 class="storyTitle">${book.title}</h3>
+          <p class="storyAuthor">By ${book.author}</p>
+          <p class="why">${book.why}</p>
+          <div class="tagrow">
+            ${(book.tags||[]).slice(0,2).map(t => `<span class="tag">${t}</span>`).join("")}
+            ${(book.themes||[]).slice(0,2).map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          <div class="actions">
+            <button class="pill" data-act="${book.activitiesPage}">View Activities</button>
+            <button class="pill" data-more="${book.moreLikePage}">More Like This</button>
+          </div>
+        `;
+
+        card.appendChild(cover);
+        card.appendChild(right);
+        resultsEl.appendChild(card);
+
+        right.querySelector('[data-act]').onclick = () => {
+          window.location.href = book.activitiesPage;
+        };
+
+        right.querySelector('[data-more]').onclick = () => {
+          if (book.moreLikePage) window.location.href = book.moreLikePage;
+          else alert(`More Like This page not added yet for: ${book.title}`);
+        };
+      });
+
+      if (filtered.length === 0){
+        resultsEl.innerHTML = `
+          <div class="panel" style="grid-column:1/-1;">
+            <h2 style="margin:0 0 6px;">No matches found</h2>
+            <p class="sub" style="margin:0;">Try clearing refinements or searching a different keyword (e.g., “family”, “belonging”, “inclusion”).</p>
+          </div>
+        `;
+      }
+    }
+
+    searchInput.addEventListener("input", render);
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      activeRefinements.clear();
+      renderRefineChips();
+      render();
+    });
+
+    document.getElementById("applyBtn").addEventListener("click", render);
+
+    render();
+
+    const chatbotToggle = document.getElementById("chatbotToggle");
+    const chatbotWindow = document.getElementById("chatbotWindow");
+    const chatbotClose = document.getElementById("chatbotClose");
+    const chatbotInput = document.getElementById("chatbotInput");
+    const chatbotSend = document.getElementById("chatbotSend");
+    const chatbotMessages = document.getElementById("chatbotMessages");
+
+    chatbotToggle.addEventListener("click", () => {
+      chatbotWindow.classList.toggle("open");
+      if (chatbotWindow.classList.contains("open")) {
+        chatbotInput.focus();
+      }
+    });
+
+    chatbotClose.addEventListener("click", () => {
+      chatbotWindow.classList.remove("open");
+    });
+
+    function addMessage(text, sender) {
+      const message = document.createElement("div");
+      message.classList.add("message", sender);
+      message.textContent = text;
+      chatbotMessages.appendChild(message);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function getPrototypeReply(userMessage) {
+      const msg = userMessage.toLowerCase();
+
+      if (msg.includes("hello") || msg.includes("hi")) {
+        return "Hello! How can I help with your Little Story Lab activities today?";
+      }
+
+      if (msg.includes("eyfs")) {
+        return "Little Story Lab supports EYFS learning through story-based activities linked to communication, literacy, creativity, and personal development.";
+      }
+
+      if (msg.includes("activity") || msg.includes("activities")) {
+        return "You can explore activities like Story Sequencing, Feelings Role Play, Story Props, and Story Hunt.";
+      }
+
+      if (msg.includes("book") || msg.includes("story")) {
+        return "You can use storybooks to create role play, sequencing, vocabulary, discussion, and creative arts activities.";
+      }
+
+      if (msg.includes("lesson") || msg.includes("plan")) {
+        return "A simple lesson idea could include: introduce the story, discuss key events, complete a hands-on activity, and finish with a reflection question.";
+      }
+
+      if (msg.includes("phonics")) {
+        return "You could link storybooks to phonics by spotting sounds, finding repeated words, and matching pictures to initial sounds.";
+      }
+
+      return "That’s a great question. This is a prototype chatbot for now, so you can later connect it to a real AI system or backend.";
+    }
+
+    function sendMessage() {
+      const userText = chatbotInput.value.trim();
+      if (!userText) return;
+
+      addMessage(userText, "user");
+      chatbotInput.value = "";
+
+      setTimeout(() => {
+        const reply = getPrototypeReply(userText);
+        addMessage(reply, "bot");
+      }, 500);
+    }
+
+    chatbotSend.addEventListener("click", sendMessage);
+
+    chatbotInput.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>

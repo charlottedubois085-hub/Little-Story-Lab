@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Little Story Lab — Notification Settings</title>
+
+ 
+  <script>
+    (function () {
+      const MODE_KEY = "lsl_mode";
+      const saved = localStorage.getItem(MODE_KEY) || "light";
+      if (saved === "dark") document.documentElement.classList.add("dark");
+    })();
+  </script>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-page:#ece9fb;
+      --surface:#ffffff;
+      --panel:#f7f6fb;
+
+      --ink:#2a225a;
+      --muted:#6b62a3;
+
+      --icon-bg:#f1edff;
+      --active-bg:#e9e3ff;
+
+      --outline:rgba(42,34,90,.18);
+      --outline-soft:rgba(42,34,90,.10);
+
+      --accent:#f2a56a;
+      --accent-hover:#eb9451;
+
+      --card:#f4f1ff;
+      --card-2:#efeaff;
+
+      --radius-xl:22px;
+      --radius-lg:18px;
+      --radius-md:14px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg-page);
+      color:var(--ink);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .app{
+  width:min(95vw, 1360px);
+  margin:24px auto;
+  background:var(--surface);
+  border-radius:22px;
+  box-shadow:0 12px 28px rgba(0,0,0,.1);
+  overflow:hidden;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+
+
+    header{
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 22px;
+      border-bottom:1px solid rgba(0,0,0,.06);
+      background:rgba(255,255,255,.75);
+      position:relative;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      font-size:22px;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background:var(--icon-bg);
+      display:grid;place-items:center;
+      font-size:20px;
+      border:1px solid rgba(42,34,90,.08);
+      overflow:hidden;
+      flex-shrink:0;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .logo img{
+      width:100% !important;
+      height:100% !important;
+      object-fit:contain;
+      display:block;
+    }
+
+    /* Nav */
+    .nav{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .nav__icon{
+      width:54px;height:44px;
+      border-radius:16px;
+      border:1px solid transparent;
+      background:transparent;
+      display:grid;
+      place-items:center;
+      text-decoration:none;
+      cursor:pointer;
+      transition: background .2s ease, border-color .2s ease, filter .2s ease;
+    }
+    .nav__icon svg{
+      width:24px;height:24px;
+      fill:var(--ink);
+      opacity:.95;
+      transition: fill .2s ease, opacity .2s ease;
+    }
+    .nav__icon:hover{
+      background:var(--icon-bg);
+      border-color:rgba(42,34,90,.08);
+    }
+    .nav__icon.is-active{
+      background:var(--active-bg);
+      border-color:rgba(42,34,90,.10);
+    }
+
+    .signin{
+      padding:10px 16px;
+      border-radius:16px;
+      border:2px solid rgba(42,34,90,.18);
+      background:#fff;
+      font-weight:600;
+      text-decoration:none;
+      color:var(--ink);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .signin:hover{ background:rgba(241,237,255,.55); }
+
+
+    main{
+      background:var(--panel);
+      padding:22px;
+      min-height:640px;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .title{
+      font-size:46px;
+      font-weight:500;
+      margin:6px 0 18px;
+      letter-spacing:-0.2px;
+    }
+
+
+    .page-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:14px;
+    }
+
+    .back{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      color:inherit;
+      font-weight:800;
+      border-radius:16px;
+      padding:10px 14px;
+      border:2px solid rgba(170,155,230,.35);
+      background:#fff;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .back:hover{ background:rgba(241,237,255,.55); }
+
+    .save{
+      height:56px;
+      padding:0 18px;
+      border:none;
+      border-radius:16px;
+      background:var(--accent);
+      font-weight:900;
+      font-size:18px;
+      cursor:pointer;
+      color:#2b1f40;
+    }
+    .save:hover{ background:var(--accent-hover); }
+
+  
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:22px 34px;
+      margin-top:10px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .label-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .label-left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      font-size:26px;
+    }
+
+    .icon{
+      width:34px;height:34px;
+      display:grid;
+      place-items:center;
+      color:rgba(42,34,90,.9);
+      transition: color .2s ease;
+    }
+
+  
+    .settings-card{
+      border-radius:18px;
+      border:2px solid rgba(170,155,230,.35);
+      background:#fff;
+      padding:14px 16px;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 0;
+      border-top:1px solid rgba(42,34,90,.08);
+    }
+    .row:first-child{ border-top:none; padding-top:0; }
+    .row:last-child{ padding-bottom:0; }
+
+    .row-left{
+      min-width:0;
+    }
+    .row-title{
+      margin:0;
+      font-size:18px;
+      font-weight:900;
+    }
+    .row-sub{
+      margin:4px 0 0;
+      color:rgba(42,34,90,.68);
+      font-weight:600;
+      font-size:13px;
+      line-height:1.25;
+      transition: color .2s ease;
+    }
+    .note{
+      font-size:14px;
+      color:rgba(42,34,90,.65);
+      font-weight:600;
+      margin-top:10px;
+      transition: color .2s ease;
+    }
+
+  
+    .switch{
+      display:inline-flex;
+      align-items:center;
+      cursor:pointer;
+      user-select:none;
+    }
+    .switch input{
+      position:absolute;
+      opacity:0;
+      pointer-events:none;
+    }
+    .switch-ui{
+      width:54px;
+      height:34px;
+      border-radius:16px;
+      border:2px solid rgba(170,155,230,.55);
+      background:#f1edff;
+      position:relative;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .switch-ui::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      left:6px;
+      width:22px;height:22px;
+      border-radius:14px;
+      transform:translateY(-50%);
+      background:#fff;
+      box-shadow:0 10px 18px rgba(31,22,82,.14);
+      transition: left .18s ease;
+    }
+    .switch input:checked + .switch-ui{
+      background:rgba(242,165,106,.28);
+      border-color:rgba(242,165,106,.55);
+    }
+    .switch input:checked + .switch-ui::after{ left:24px; }
+    .switch input:focus-visible + .switch-ui{
+      outline:3px solid rgba(170,155,230,.35);
+      outline-offset:3px;
+    }
+
+ 
+    .select, .time{
+      height:54px;
+      border-radius:12px;
+      border:2px solid rgba(170,155,230,.55);
+      background:white;
+      padding:0 14px;
+      font-size:16px;
+      color:var(--ink);
+      outline:none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .inline{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      border-radius:16px;
+      border:2px solid rgba(170,155,230,.35);
+      background:#fff;
+      padding:10px 12px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .pill input{ width:18px; height:18px; }
+
+    .toast{
+      margin-top:12px;
+      font-size:14px;
+      color:rgba(42,34,90,.72);
+      font-weight:700;
+      min-height:18px;
+      transition: color .2s ease;
+    }
+
+ 
+    html.dark body{
+      background:#0f0d22;
+      color:#f3f2ff;
+    }
+    html.dark .app{
+      background:#141133;
+      box-shadow:0 12px 28px rgba(0,0,0,.45);
+    }
+    html.dark header{
+      background:rgba(20,17,51,.85);
+      border-bottom-color:rgba(255,255,255,.08);
+    }
+    html.dark .logo{
+      border-color:rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+    }
+    html.dark main{
+      background:#1b1840;
+      color:#f3f2ff;
+    }
+
+    html.dark .nav__icon:hover{
+      background:rgba(255,255,255,.07);
+      border-color:rgba(255,255,255,.10);
+    }
+    html.dark .nav__icon.is-active{
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.14);
+    }
+    html.dark .nav__icon svg{
+      fill:#f3f2ff;
+      opacity:.95;
+    }
+
+    html.dark .signin{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.18);
+      color:#f3f2ff;
+    }
+    html.dark .signin:hover{ background:rgba(255,255,255,.10); }
+
+    html.dark .back,
+    html.dark .settings-card,
+    html.dark .pill{
+      background:#17143a;
+      border-color:rgba(196,180,255,.22);
+      color:#f3f2ff;
+    }
+
+    html.dark .row-sub,
+    html.dark .note,
+    html.dark .toast{
+      color:rgba(243,242,255,.72);
+    }
+
+    html.dark .switch-ui{
+      background:#2a2559;
+      border-color:rgba(196,180,255,.28);
+    }
+    html.dark .switch input:checked + .switch-ui{
+      background:rgba(242,165,106,.22);
+      border-color:rgba(242,165,106,.45);
+    }
+    html.dark .select,
+    html.dark .time{
+      background:#17143a;
+      color:#f3f2ff;
+      border-color:rgba(196,180,255,.28);
+    }
+
+  
+    @media (max-width: 980px){
+      .form{grid-template-columns:1fr}
+      .save{width:100%}
+      .page-head{flex-direction:column; align-items:stretch}
+      .inline{justify-content:flex-start}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+ 
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="assets/logo.png" alt="Little Story Lab logo">
+        </div>
+        <span class="brand-name">Little Story Lab</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__icon" href="index.html" aria-label="Home" title="Home" data-page="index">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2 3 10.4V21h6v-6h6v6h6V10.4L12 3.2Z"></path>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="library.html" data-page="library" title="Library">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-book-fill" viewBox="0 0 16 16">
+            <path d="M8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="activities.html" aria-label="Activities" title="Activities" data-page="activities">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-puzzle-fill" viewBox="0 0 16 16">
+            <path d="M3.112 3.645A1.5 1.5 0 0 1 4.605 2H7a.5.5 0 0 1 .5.5v.382c0 .696-.497 1.182-.872 1.469a.5.5 0 0 0-.115.118l-.012.025L6.5 4.5v.003l.003.01q.005.015.036.053a.9.9 0 0 0 .27.194C7.09 4.9 7.51 5 8 5c.492 0 .912-.1 1.19-.24a.9.9 0 0 0 .271-.194.2.2 0 0 0 .036-.054l.003-.01v-.008l-.012-.025a.5.5 0 0 0-.115-.118c-.375-.287-.872-.773-.872-1.469V2.5A.5.5 0 0 1 9 2h2.395a1.5 1.5 0 0 1 1.493 1.645L12.645 6.5h.237c.195 0 .42-.147.675-.48.21-.274.528-.52.943-.52.568 0 .947.447 1.154.862C15.877 6.807 16 7.387 16 8s-.123 1.193-.346 1.638c-.207.415-.586.862-1.154.862-.415 0-.733-.246-.943-.52-.255-.333-.48-.48-.675-.48h-.237l.243 2.855A1.5 1.5 0 0 1 11.395 14H9a.5.5 0 0 1-.5-.5v-.382c0-.696.497-1.182.872-1.469a.5.5 0 0 0 .115-.118l.012-.025.001-.006v-.003l-.003-.01a.2.2 0 0 0-.036-.053.9.9 0 0 0-.27-.194C8.91 11.1 8.49 11 8 11s-.912.1-1.19.24a.9.9 0 0 0-.271.194.2.2 0 0 0-.036.054l-.003.01v.002l.001.006.012.025c.016.027.05.068.115.118.375.287.872.773.872 1.469v.382a.5.5 0 0 1-.5.5H4.605a1.5 1.5 0 0 1-1.493-1.645L3.356 9.5h-.238c-.195 0-.42.147-.675.48-.21.274-.528.52-.943.52-.568 0-.947-.447-1.154-.862C.123 9.193 0 8.613 0 8s.123-1.193.346-1.638C.553 5.947.932 5.5 1.5 5.5c.415 0 .733.246.943.52.255.333.48.48.675.48h.238z"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="profile.html" aria-label="Profile" title="Profile" data-page="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.2 0-8 2.2-8 5v1h16v-1c0-2.8-3.8-5-8-5Z"></path>
+          </svg>
+        </a>
+      </nav>
+
+      <a class="signin" href="signin.html">Sign In</a>
+    </header>
+
+    <main>
+      <div class="title">Notification Settings</div>
+
+      <div class="page-head">
+        <a class="back" href="profile.html" aria-label="Back to profile">‹ Back</a>
+        <button class="save" id="saveBtn" type="button">Save</button>
+      </div>
+
+      <section class="form">
+    
+        <div class="field">
+          <div class="label-row">
+            <div class="label-left">
+              <span class="icon">📣</span>
+              <span>Delivery</span>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="row">
+              <div class="row-left">
+                <p class="row-title">Email notifications</p>
+                <p class="row-sub">Receive updates in your inbox.</p>
+              </div>
+              <label class="switch" aria-label="Email notifications">
+                <input id="ns_email" type="checkbox">
+                <span class="switch-ui"></span>
+              </label>
+            </div>
+
+            <div class="row">
+              <div class="row-left">
+                <p class="row-title">Push notifications</p>
+                <p class="row-sub">Show alerts in your browser (permission needed).</p>
+              </div>
+              <label class="switch" aria-label="Push notifications">
+                <input id="ns_push" type="checkbox">
+                <span class="switch-ui"></span>
+              </label>
+            </div>
+
+            <div class="note" id="pushStatus"></div>
+          </div>
+        </div>
+
+     
+        <div class="field">
+          <div class="label-row">
+            <div class="label-left">
+              <span class="icon">🔔</span>
+              <span>What to notify</span>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="row">
+              <div class="row-left">
+                <p class="row-title">New storybooks</p>
+                <p class="row-sub">When new books are added to the library.</p>
+              </div>
+              <label class="switch" aria-label="New storybooks">
+                <input id="ns_newBooks" type="checkbox">
+                <span class="switch-ui"></span>
+              </label>
+            </div>
+
+            <div class="row">
+              <div class="row-left">
+                <p class="row-title">New activities</p>
+                <p class="row-sub">When fresh activities are published.</p>
+              </div>
+              <label class="switch" aria-label="New activities">
+                <input id="ns_newActivities" type="checkbox">
+                <span class="switch-ui"></span>
+              </label>
+            </div>
+
+            <div class="row">
+              <div class="row-left">
+                <p class="row-title">Activity reminders</p>
+                <p class="row-sub">Gentle reminders to complete planned activities.</p>
+              </div>
+              <label class="switch" aria-label="Activity reminders">
+                <input id="ns_reminders" type="checkbox">
+                <span class="switch-ui"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      
+        <div class="field" style="grid-column:1 / -1;">
+          <div class="label-row">
+            <div class="label-left">
+              <span class="icon">🗓️</span>
+              <span>Digest</span>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="row">
+              <div class="row-left">
+                <p class="row-title">Weekly digest</p>
+                <p class="row-sub">A summary of new content and saved items.</p>
+              </div>
+
+              <div class="inline">
+                <label class="pill" aria-label="Enable weekly digest">
+                  <input id="ns_digest" type="checkbox">
+                  <span>Enable</span>
+                </label>
+
+                <select id="ns_digestDay" class="select" aria-label="Digest day">
+                  <option value="mon">Mon</option>
+                  <option value="tue">Tue</option>
+                  <option value="wed">Wed</option>
+                  <option value="thu">Thu</option>
+                  <option value="fri">Fri</option>
+                  <option value="sat">Sat</option>
+                  <option value="sun">Sun</option>
+                </select>
+
+                <input id="ns_digestTime" class="time" type="time" aria-label="Digest time" value="09:00">
+              </div>
+            </div>
+
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+   
+    (function setActiveNav(){
+      const file = window.location.pathname.split("/").pop() || "index.html";
+      const map = {
+        "index.html": "index",
+        "library.html": "library",
+        "activities.html": "activities",
+        "profile.html": "profile",
+        "notification-settings.html": "profile", 
+        "signin.html": "signin"
+      };
+      const current = map[file] || "index";
+      document.querySelectorAll(".nav__icon").forEach(a => {
+        a.classList.remove("is-active");
+        if (a.dataset.page === current) a.classList.add("is-active");
+      });
+    })();
+
+  
+    const MODE_KEY = "lsl_mode";
+    function applySavedMode(){
+      const saved = localStorage.getItem(MODE_KEY) || "light";
+      document.documentElement.classList.toggle("dark", saved === "dark");
+    }
+    applySavedMode();
+
+    
+    const NS_KEY = "lsl_notification_settings";
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      email: $("ns_email"),
+      push: $("ns_push"),
+      newBooks: $("ns_newBooks"),
+      newActivities: $("ns_newActivities"),
+      reminders: $("ns_reminders"),
+      digest: $("ns_digest"),
+      digestDay: $("ns_digestDay"),
+      digestTime: $("ns_digestTime"),
+      pushStatus: $("pushStatus"),
+      save: $("saveBtn"),
+      toast: $("toast"),
+    };
+
+    const defaults = {
+      email: true,
+      push: false,
+      newBooks: true,
+      newActivities: true,
+      reminders: false,
+      digest: true,
+      digestDay: "sun",
+      digestTime: "09:00"
+    };
+
+    function loadSettings(){
+      try{
+        const raw = localStorage.getItem(NS_KEY);
+        return raw ? { ...defaults, ...JSON.parse(raw) } : { ...defaults };
+      }catch(e){
+        return { ...defaults };
+      }
+    }
+
+    function saveSettings(s){
+      localStorage.setItem(NS_KEY, JSON.stringify(s));
+    }
+
+    function showToast(msg){
+      els.toast.textContent = msg;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => (els.toast.textContent = ""), 1800);
+    }
+
+    function updateDigestUI(){
+      const on = els.digest.checked;
+      els.digestDay.disabled = !on;
+      els.digestTime.disabled = !on;
+    }
+
+    function updatePushStatus(){
+      if (!("Notification" in window)){
+        els.pushStatus.textContent = "Your browser doesn’t support push notifications.";
+        els.push.disabled = true;
+        return;
+      }
+      const perm = Notification.permission;
+      if (perm === "granted") els.pushStatus.textContent = "Push is enabled in this browser.";
+      else if (perm === "denied") els.pushStatus.textContent = "Push is blocked in browser settings.";
+      else els.pushStatus.textContent = "Push is off (permission not granted yet).";
+    }
+
+    async function requestPushPermissionIfNeeded(){
+      if (!("Notification" in window)) return false;
+      if (Notification.permission === "granted") return true;
+      if (Notification.permission === "denied") return false;
+      const res = await Notification.requestPermission();
+      return res === "granted";
+    }
+
+    function applyToUI(s){
+      els.email.checked = !!s.email;
+      els.push.checked = !!s.push;
+      els.newBooks.checked = !!s.newBooks;
+      els.newActivities.checked = !!s.newActivities;
+      els.reminders.checked = !!s.reminders;
+
+      els.digest.checked = !!s.digest;
+      els.digestDay.value = s.digestDay || "sun";
+      els.digestTime.value = s.digestTime || "09:00";
+
+      updateDigestUI();
+      updatePushStatus();
+    }
+
+    function readFromUI(){
+      return {
+        email: els.email.checked,
+        push: els.push.checked,
+        newBooks: els.newBooks.checked,
+        newActivities: els.newActivities.checked,
+        reminders: els.reminders.checked,
+        digest: els.digest.checked,
+        digestDay: els.digestDay.value,
+        digestTime: els.digestTime.value
+      };
+    }
+
+
+    applyToUI(loadSettings());
+
+
+    els.digest.addEventListener("change", updateDigestUI);
+
+    els.push.addEventListener("change", async () => {
+      if (els.push.checked){
+        const ok = await requestPushPermissionIfNeeded();
+        if (!ok){
+          els.push.checked = false;
+          showToast("Push permission not granted.");
+        } else {
+          showToast("Push notifications enabled.");
+          try{ new Notification("Little Story Lab", { body: "Push notifications are turned on ✅" }); }catch(e){}
+        }
+      }
+      updatePushStatus();
+    });
+
+    els.save.addEventListener("click", () => {
+      saveSettings(readFromUI());
+      showToast("Saved!");
+    });
+  </script>
+</body>
+</html>

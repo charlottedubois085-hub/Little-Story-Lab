@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Little Story Lab - Build the Setting</title>
+
+  <script>
+    (function () {
+      const MODE_KEY = "lsl_mode";
+      const saved = localStorage.getItem(MODE_KEY) || "light";
+      if (saved === "dark") document.documentElement.classList.add("dark");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-page:#ece9fb;
+      --surface:#ffffff;
+      --panel-2:#f7f6fb;
+
+      --ink:#2a225a;
+      --muted:#6b62a3;
+
+      --icon-bg:#f1edff;
+      --active-bg:#e9e3ff;
+
+      --accent:#f2a56a;
+      --accent-hover:#eb9451;
+
+      --chip:#efeaff;
+      --chip-border:rgba(42,34,90,.12);
+
+      --card-shadow:0 10px 22px rgba(31,22,82,.08);
+
+      --radius-xl:22px;
+      --radius-lg:18px;
+      --radius-md:14px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg-page);
+      color:var(--ink);
+      transition:background .2s ease,color .2s ease;
+    }
+
+    .app{
+      width:min(95vw, 1360px);
+      margin:24px auto;
+      background:var(--surface);
+      border-radius:22px;
+      box-shadow:0 12px 28px rgba(0,0,0,.1);
+      overflow:hidden;
+      transition:background .2s ease, box-shadow .2s ease;
+    }
+
+    header{
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 22px;
+      border-bottom:1px solid rgba(0,0,0,.06);
+      background:rgba(255,255,255,.75);
+      transition:background .2s ease, border-color .2s ease;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      font-size:22px;
+    }
+
+    .brand .logo{
+      width:32px;
+      height:32px;
+      border-radius:10px;
+      background:var(--icon-bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      flex-shrink:0;
+      border:1px solid rgba(42,34,90,.08);
+    }
+
+    .brand .logo img{
+      width:100% !important;
+      height:100% !important;
+      object-fit:contain;
+      display:block;
+    }
+
+    .nav{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+
+    .nav__icon{
+      width:54px;
+      height:44px;
+      border-radius:16px;
+      border:1px solid transparent;
+      background:transparent;
+      display:grid;
+      place-items:center;
+      text-decoration:none;
+      cursor:pointer;
+      transition:background .2s ease, border-color .2s ease;
+    }
+
+    .nav__icon svg{
+      width:24px;
+      height:24px;
+      fill:var(--ink);
+      opacity:.95;
+      transition:fill .2s ease;
+    }
+
+    .nav__icon:hover{
+      background:var(--icon-bg);
+      border-color:rgba(42,34,90,.08);
+    }
+
+    .nav__icon.is-active{
+      background:var(--active-bg);
+      border-color:rgba(42,34,90,.10);
+    }
+
+    .signin{
+      padding:10px 16px;
+      border-radius:16px;
+      border:2px solid rgba(42,34,90,.18);
+      background:#fff;
+      font-weight:600;
+      text-decoration:none;
+      color:var(--ink);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .signin:hover{
+      background:rgba(241,237,255,.55);
+    }
+
+    main{
+      padding:22px;
+      background:var(--panel-2);
+      transition:background .2s ease, color .2s ease;
+    }
+
+    .crumbs{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      color:rgba(42,34,90,.70);
+      font-weight:600;
+      font-size:14px;
+      margin:6px 0 2px;
+    }
+
+    .crumbs a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    .crumbs a:hover{
+      text-decoration:underline;
+    }
+
+    .titleRow{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .title{
+      font-size:44px;
+      font-weight:500;
+      margin:0;
+      letter-spacing:-0.2px;
+    }
+
+    .headerActions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:10px 18px;
+      border-radius:14px;
+      border:none;
+      background:var(--accent);
+      color:#2b1f40;
+      font-weight:800;
+      cursor:pointer;
+      min-width:190px;
+      font-family:"Poppins",sans-serif;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .btn:hover{
+      background:var(--accent-hover);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      border:2px solid rgba(42,34,90,.16);
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:16px;
+      align-items:start;
+    }
+
+    .card{
+      border-radius:var(--radius-xl);
+      box-shadow:var(--card-shadow);
+      border:1px solid rgba(42,34,90,.10);
+      background:#fff;
+      overflow:hidden;
+      transition:background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .cardPad{
+      padding:16px;
+    }
+
+    .tint{
+      background:#fcfbff;
+    }
+
+    .metaRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin:10px 0 6px;
+    }
+
+    .chip{
+      padding:10px 14px;
+      border-radius:16px;
+      background:var(--chip);
+      border:1px solid var(--chip-border);
+      font-weight:800;
+      color:rgba(42,34,90,.85);
+      font-size:13px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .chip span{
+      font-weight:700;
+      color:rgba(42,34,90,.70);
+    }
+
+    .desc{
+      margin:10px 0 0;
+      color:rgba(42,34,90,.82);
+      line-height:1.5;
+      font-size:15px;
+    }
+
+    .sectionTitle{
+      margin:0 0 10px;
+      font-size:18px;
+      font-weight:800;
+      letter-spacing:-0.2px;
+    }
+
+    .list{
+      margin:0;
+      padding-left:18px;
+      line-height:1.6;
+      color:rgba(42,34,90,.88);
+      font-weight:600;
+    }
+
+    .list li{
+      margin:6px 0;
+    }
+
+    .steps{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .step{
+      border-radius:18px;
+      border:1px solid rgba(42,34,90,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(248,245,255,.95));
+      padding:14px;
+    }
+
+    .stepHead{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      width:34px;
+      height:34px;
+      border-radius:14px;
+      background:var(--accent);
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      color:#2b1f40;
+      flex-shrink:0;
+    }
+
+    .stepTitle{
+      font-weight:900;
+      font-size:16px;
+    }
+
+    .step p{
+      margin:0;
+      font-weight:600;
+      color:rgba(42,34,90,.85);
+      line-height:1.5;
+    }
+
+    .hint{
+      margin-top:6px;
+      color:rgba(42,34,90,.65);
+      font-weight:600;
+      font-size:13px;
+    }
+
+    .miniBox{
+      border-radius:18px;
+      border:1px solid rgba(42,34,90,.10);
+      background:#fff;
+      box-shadow:var(--card-shadow);
+      padding:14px;
+    }
+
+    .illustration{
+      width:100%;
+      min-height:250px;
+      border-radius:18px;
+      overflow:hidden;
+      margin-top:12px;
+      border:1px solid rgba(42,34,90,.10);
+      background:linear-gradient(135deg, #fff3e1 0%, #f4ebff 52%, #e3f3ff 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+
+    .settingBoard{
+      width:100%;
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:14px;
+    }
+
+    .settingTile{
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(42,34,90,.10);
+      border-radius:20px;
+      padding:16px 12px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      min-height:118px;
+    }
+
+    .settingTile .emoji{
+      font-size:34px;
+      margin-bottom:8px;
+    }
+
+    .settingTile .label{
+      font-weight:800;
+      font-size:14px;
+      line-height:1.3;
+    }
+
+    .settingTile .sub{
+      margin-top:4px;
+      font-size:12px;
+      font-weight:600;
+      color:rgba(42,34,90,.62);
+    }
+
+    .chatbot-toggle{
+      position:fixed;
+      bottom:24px;
+      right:24px;
+      width:60px;
+      height:60px;
+      border:none;
+      border-radius:50%;
+      background:#ffffff;
+      box-shadow:0 4px 12px rgba(0,0,0,.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      z-index:9998;
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+
+    .chatbot-toggle:hover{
+      transform:scale(1.05);
+      box-shadow:0 14px 28px rgba(42,34,90,.22);
+    }
+
+    .chatbot-toggle .bubble{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+    }
+
+    .chatbot-window{
+      position:fixed;
+      bottom:115px;
+      right:24px;
+      width:340px;
+      max-width:calc(100vw - 32px);
+      height:460px;
+      background:#ffffff;
+      border-radius:22px;
+      box-shadow:0 18px 40px rgba(0,0,0,.18);
+      display:none;
+      flex-direction:column;
+      overflow:hidden;
+      z-index:9999;
+    }
+
+    .chatbot-window.open{
+      display:flex;
+    }
+
+    .chatbot-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 16px;
+      background:#e9e2f8;
+      font-weight:600;
+      color:#2a225a;
+    }
+
+    .chatbot-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .chatbot-title-icon{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:rgba(255,255,255,.22);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+    }
+
+    .chatbot-close{
+      background:transparent;
+      border:none;
+      color:#2a225a;
+      font-size:22px;
+      cursor:pointer;
+      line-height:1;
+    }
+
+    .chatbot-messages{
+      flex:1;
+      padding:14px;
+      overflow-y:auto;
+      background:#fff;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .message{
+      max-width:82%;
+      padding:10px 12px;
+      border-radius:16px;
+      font-size:14px;
+      line-height:1.45;
+      word-wrap:break-word;
+    }
+
+    .message.bot{
+      background:#f2efff;
+      color:#2a225a;
+      align-self:flex-start;
+      border-bottom-left-radius:6px;
+    }
+
+    .message.user{
+      background:#fce6d6;
+      color:#2a225a;
+      align-self:flex-end;
+      border-bottom-right-radius:6px;
+    }
+
+    .chatbot-input-area{
+      display:flex;
+      gap:8px;
+      padding:12px;
+      border-top:1px solid #eee;
+      background:#fff;
+    }
+
+    .chatbot-input{
+      flex:1;
+      border:1px solid #ddd;
+      border-radius:14px;
+      padding:12px 14px;
+      outline:none;
+      font-family:"Poppins",sans-serif;
+      font-size:14px;
+    }
+
+    .chatbot-input:focus{
+      border-color:#c9b8ff;
+    }
+
+    .chatbot-send{
+      border:none;
+      background:#e9e2f8;
+      color:#2a225a;
+      padding:0 16px;
+      border-radius:14px;
+      font-weight:600;
+      cursor:pointer;
+      font-family:"Poppins",sans-serif;
+    }
+
+    .chatbot-send:hover{
+      background:var(--accent-hover);
+    }
+
+    html.dark body{
+      background:#0f0d22;
+      color:#f3f2ff;
+    }
+
+    html.dark .app{
+      background:#141133;
+      box-shadow:0 12px 28px rgba(0,0,0,.45);
+    }
+
+    html.dark header{
+      background:rgba(20,17,51,.85);
+      border-bottom-color:rgba(255,255,255,.08);
+    }
+
+    html.dark .brand .logo{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.10);
+    }
+
+    html.dark main{
+      background:#1b1840;
+      color:#f3f2ff;
+    }
+
+    html.dark .nav__icon:hover{
+      background:rgba(255,255,255,.07);
+      border-color:rgba(255,255,255,.10);
+    }
+
+    html.dark .nav__icon.is-active{
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.14);
+    }
+
+    html.dark .nav__icon svg{
+      fill:#f3f2ff;
+    }
+
+    html.dark .signin{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.18);
+      color:#f3f2ff;
+    }
+
+    html.dark .signin:hover{
+      background:rgba(255,255,255,.10);
+    }
+
+    html.dark .crumbs{
+      color:rgba(243,242,255,.70);
+    }
+
+    html.dark .btn.secondary{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.18);
+      color:#f3f2ff;
+    }
+
+    html.dark .card,
+    html.dark .miniBox{
+      background:#17143a;
+      border-color:rgba(196,180,255,.22);
+      box-shadow:0 10px 22px rgba(0,0,0,.35);
+    }
+
+    html.dark .tint{
+      background:rgba(255,255,255,.03);
+    }
+
+    html.dark .desc,
+    html.dark .list,
+    html.dark .step p,
+    html.dark .hint{
+      color:rgba(243,242,255,.80);
+    }
+
+    html.dark .chip{
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.14);
+      color:rgba(243,242,255,.85);
+    }
+
+    html.dark .chip span{
+      color:rgba(243,242,255,.65);
+    }
+
+    html.dark .step{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(196,180,255,.22);
+    }
+
+    html.dark .illustration{
+      background:linear-gradient(135deg, rgba(244,165,106,.14) 0%, rgba(255,255,255,.05) 40%, rgba(118,190,255,.12) 100%);
+      border-color:rgba(196,180,255,.22);
+    }
+
+    html.dark .settingTile{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(196,180,255,.22);
+    }
+
+    html.dark .settingTile .sub{
+      color:rgba(243,242,255,.62);
+    }
+
+    html.dark .chatbot-toggle{
+      background:#1a173d;
+      box-shadow:0 10px 24px rgba(0,0,0,.45);
+    }
+
+    html.dark .chatbot-toggle .bubble{
+      background:#2a255f;
+    }
+
+    html.dark .chatbot-window{
+      background:#19163c;
+      box-shadow:0 18px 40px rgba(0,0,0,.42);
+    }
+
+    html.dark .chatbot-messages,
+    html.dark .chatbot-input-area{
+      background:#19163c;
+    }
+
+    html.dark .message.bot{
+      background:#2a2558;
+      color:#f3f2ff;
+    }
+
+    html.dark .message.user{
+      background:#4a3650;
+      color:#fff;
+    }
+
+    html.dark .chatbot-input{
+      background:#100e29;
+      border-color:#2f2b5d;
+      color:#f3f2ff;
+    }
+
+    @media (max-width:1000px){
+      .layout{
+        grid-template-columns:1fr;
+      }
+
+      .title{
+        font-size:34px;
+      }
+    }
+
+    @media (max-width:700px){
+      .settingBoard{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media (max-width:600px){
+      .settingBoard{
+        grid-template-columns:1fr;
+      }
+
+      .chatbot-window{
+        right:12px;
+        bottom:100px;
+        width:calc(100vw - 24px);
+        height:420px;
+      }
+
+      .chatbot-toggle{
+        right:12px;
+        bottom:16px;
+        width:70px;
+        height:70px;
+      }
+
+      .nav{
+        gap:8px;
+      }
+
+      .nav__icon{
+        width:46px;
+        height:42px;
+      }
+
+      .brand-name{
+        display:none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="assets/logo.png" alt="Little Story Lab logo">
+        </div>
+        <span class="brand-name">Little Story Lab</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__icon" href="index.html" aria-label="Home" title="Home" data-page="index">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2 3 10.4V21h6v-6h6v6h6V10.4L12 3.2Z"></path>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="library.html" data-page="library" title="Library">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="activities.html" aria-label="Activities" title="Activities" data-page="activities">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3.112 3.645A1.5 1.5 0 0 1 4.605 2H7a.5.5 0 0 1 .5.5v.382c0 .696-.497 1.182-.872 1.469a.5.5 0 0 0-.115.118l-.012.025L6.5 4.5v.003l.003.01q.005.015.036.053a.9.9 0 0 0 .27.194C7.09 4.9 7.51 5 8 5c.492 0 .912-.1 1.19-.24a.9.9 0 0 0 .271-.194.2.2 0 0 0 .036-.054l.003-.01v-.008l-.012-.025a.5.5 0 0 0-.115-.118c-.375-.287-.872-.773-.872-1.469V2.5A.5.5 0 0 1 9 2h2.395a1.5 1.5 0 0 1 1.493 1.645L12.645 6.5h.237c.195 0 .42-.147.675-.48.21-.274.528-.52.943-.52.568 0 .947.447 1.154.862C15.877 6.807 16 7.387 16 8s-.123 1.193-.346 1.638c-.207.415-.586.862-1.154.862-.415 0-.733-.246-.943-.52-.255-.333-.48-.48-.675-.48h-.237l.243 2.855A1.5 1.5 0 0 1 11.395 14H9a.5.5 0 0 1-.5-.5v-.382c0-.696.497-1.182.872-1.469a.5.5 0 0 0 .115-.118l.012-.025.001-.006v-.003l-.003-.01a.2.2 0 0 0-.036-.053.9.9 0 0 0-.27-.194C8.91 11.1 8.49 11 8 11s-.912.1-1.19.24a.9.9 0 0 0-.271.194.2.2 0 0 0-.036.054l-.003.01v.002l.001.006.012.025c.016.027.05.068.115.118.375.287.872.773.872 1.469v.382a.5.5 0 0 1-.5.5H4.605a1.5 1.5 0 0 1-1.493-1.645L3.356 9.5h-.238c-.195 0-.42.147-.675.48-.21.274-.528.52-.943.52-.568 0-.947-.447-1.154-.862C.123 9.193 0 8.613 0 8s.123-1.193.346-1.638C.553 5.947.932 5.5 1.5 5.5c.415 0 .733.246.943.52.255.333.48.48.675.48h.238z"/>
+          </svg>
+        </a>
+
+        <a class="nav__icon" href="profile.html" aria-label="Profile" title="Profile" data-page="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.2 0-8 2.2-8 5v1h16v-1c0-2.8-3.8-5-8-5Z"></path>
+          </svg>
+        </a>
+      </nav>
+
+      <a class="signin" href="signin.html">Sign In</a>
+    </header>
+
+    <main>
+      <div class="crumbs">
+        <a href="activities.html">Activities</a>
+        <span>›</span>
+        <span>Build the Setting</span>
+      </div>
+
+      <div class="titleRow">
+        <h1 class="title">Build the Setting</h1>
+
+        <div class="headerActions">
+          <button class="btn secondary" onclick="window.location.href='activities.html'">
+            ← Back to Activities
+          </button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <section class="card">
+          <div class="cardPad tint">
+            <div class="metaRow">
+              <div class="chip"><span>Time</span> 15–20 mins</div>
+              <div class="chip"><span>EYFS Focus</span> EAD</div>
+              <div class="chip"><span>Group</span> Small group / independent</div>
+            </div>
+
+            <p class="desc">
+              Children create the setting from a story using a range of materials.
+              This supports imagination, creativity, construction, and discussion about where the story takes place.
+            </p>
+
+            <div class="illustration">
+              <div class="settingBoard">
+                <div class="settingTile">
+                  <div class="emoji">🏡</div>
+                  <div class="label">Choose the setting</div>
+                  <div class="sub">Think about where the story happens</div>
+                </div>
+                <div class="settingTile">
+                  <div class="emoji">🧱</div>
+                  <div class="label">Build with materials</div>
+                  <div class="sub">Use blocks, paper, and craft items</div>
+                </div>
+                <div class="settingTile">
+                  <div class="emoji">🌳</div>
+                  <div class="label">Add details</div>
+                  <div class="sub">Trees, paths, water, homes, or caves</div>
+                </div>
+                <div class="settingTile">
+                  <div class="emoji">📚</div>
+                  <div class="label">Link to the story</div>
+                  <div class="sub">Talk about what happens there</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cardPad">
+            <h3 class="sectionTitle">Steps</h3>
+
+            <div class="steps">
+              <div class="step">
+                <div class="stepHead">
+                  <div class="badge">1</div>
+                  <div class="stepTitle">Revisit the story setting</div>
+                </div>
+                <p>Talk about where the story takes place and look back at the book illustrations for clues about the setting.</p>
+                <div class="hint">Prompt: “What can we see in the place where the story happens?”</div>
+              </div>
+
+              <div class="step">
+                <div class="stepHead">
+                  <div class="badge">2</div>
+                  <div class="stepTitle">Introduce the materials</div>
+                </div>
+                <p>Show children the available materials such as blocks, cardboard, paper, fabric, natural objects, or recycled items.</p>
+                <div class="hint">Encourage children to choose materials that match the story world.</div>
+              </div>
+
+              <div class="step">
+                <div class="stepHead">
+                  <div class="badge">3</div>
+                  <div class="stepTitle">Build the setting</div>
+                </div>
+                <p>Invite children to create the story setting using the materials, thinking about the important features they need to include.</p>
+                <div class="hint">Support children to talk through their ideas as they build.</div>
+              </div>
+
+              <div class="step">
+                <div class="stepHead">
+                  <div class="badge">4</div>
+                  <div class="stepTitle">Add story details</div>
+                </div>
+                <p>Children can add extra parts such as characters, signs, paths, trees, furniture, or weather details to make the setting more recognisable.</p>
+                <div class="hint">Ask: “What else does your setting need?”</div>
+              </div>
+
+              <div class="step">
+                <div class="stepHead">
+                  <div class="badge">5</div>
+                  <div class="stepTitle">Share and describe</div>
+                </div>
+                <p>Let children present their finished setting and explain what it shows, which part of the story it belongs to, and why they chose certain materials.</p>
+                <div class="hint">Extension: use the finished setting for retelling the story.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside style="display:flex; flex-direction:column; gap:16px;">
+          <section class="miniBox">
+            <h3 class="sectionTitle">Resources needed</h3>
+            <ul class="list">
+              <li>Blocks, cardboard, or construction materials</li>
+              <li>Paper, glue, scissors, and colouring tools</li>
+              <li>Fabric, recycled materials, or collage items</li>
+              <li>Storybook for reference</li>
+              <li>Small world characters or props (optional)</li>
+            </ul>
+          </section>
+
+          <section class="miniBox">
+            <h3 class="sectionTitle">Adult prompts</h3>
+            <ul class="list">
+              <li>Where does the story happen?</li>
+              <li>What do we need to include in this setting?</li>
+              <li>Which materials could you use for that part?</li>
+              <li>What happened in this place in the story?</li>
+              <li>Can you describe your setting to the group?</li>
+            </ul>
+          </section>
+
+          <section class="miniBox">
+            <h3 class="sectionTitle">Differentiate / include</h3>
+            <ul class="list">
+              <li>Provide a simple base or outline for children who need support.</li>
+              <li>Use fewer material choices to reduce overload.</li>
+              <li>Build together with an adult or partner if needed.</li>
+              <li>Challenge confident children to add fine details and explain their design choices.</li>
+            </ul>
+          </section>
+
+          <section class="miniBox">
+            <h3 class="sectionTitle">Assessment ideas</h3>
+            <ul class="list">
+              <li>Can the child identify the setting from the story?</li>
+              <li>Can they select suitable materials for their creation?</li>
+              <li>Can they explain what they have made?</li>
+              <li>Can they link their model to story events or characters?</li>
+            </ul>
+          </section>
+
+          <section class="miniBox">
+            <h3 class="sectionTitle">EYFS links</h3>
+            <ul class="list">
+              <li>Expressive Arts &amp; Design: creating with materials</li>
+              <li>Literacy: understanding story settings</li>
+              <li>Communication &amp; Language: describing ideas and choices</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open chatbot">
+    <span class="bubble">💬</span>
+  </button>
+
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      <div class="chatbot-title">
+        <div class="chatbot-title-icon">🤖</div>
+        <span>Story Lab Assistant</span>
+      </div>
+      <button class="chatbot-close" id="chatbotClose" aria-label="Close chatbot">&times;</button>
+    </div>
+
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="message bot">
+        Hi! I’m the Story Lab Assistant. Ask me about EYFS activities, books, or lesson ideas.
+      </div>
+    </div>
+
+    <div class="chatbot-input-area">
+      <input
+        type="text"
+        class="chatbot-input"
+        id="chatbotInput"
+        placeholder="Ask something..."
+      />
+      <button class="chatbot-send" id="chatbotSend">Send</button>
+    </div>
+  </div>
+
+  <script>
+    (function setActiveNav(){
+      document.querySelectorAll(".nav__icon").forEach(a => a.classList.remove("is-active"));
+      const activities = document.querySelector('.nav__icon[data-page="activities"]');
+      if (activities) activities.classList.add("is-active");
+    })();
+
+    const chatbotToggle = document.getElementById("chatbotToggle");
+    const chatbotWindow = document.getElementById("chatbotWindow");
+    const chatbotClose = document.getElementById("chatbotClose");
+    const chatbotInput = document.getElementById("chatbotInput");
+    const chatbotSend = document.getElementById("chatbotSend");
+    const chatbotMessages = document.getElementById("chatbotMessages");
+
+    chatbotToggle.addEventListener("click", () => {
+      chatbotWindow.classList.toggle("open");
+      if (chatbotWindow.classList.contains("open")) {
+        chatbotInput.focus();
+      }
+    });
+
+    chatbotClose.addEventListener("click", () => {
+      chatbotWindow.classList.remove("open");
+    });
+
+    function addMessage(text, sender) {
+      const message = document.createElement("div");
+      message.classList.add("message", sender);
+      message.textContent = text;
+      chatbotMessages.appendChild(message);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function getPrototypeReply(userMessage) {
+      const msg = userMessage.toLowerCase();
+
+      if (msg.includes("hello") || msg.includes("hi")) {
+        return "Hello! How can I help with your Little Story Lab activities today?";
+      }
+
+      if (msg.includes("setting") || msg.includes("build")) {
+        return "Build the Setting encourages children to recreate the story world using different materials, helping with creativity, discussion, and story understanding.";
+      }
+
+      if (msg.includes("ead")) {
+        return "This activity supports EAD by giving children opportunities to explore materials, create imaginatively, and represent ideas from a story.";
+      }
+
+      if (msg.includes("activity") || msg.includes("activities")) {
+        return "You can explore activities like Build the Setting, Emotion Sorting, Story Hunt, Story Props, and Character Hot Seat.";
+      }
+
+      if (msg.includes("lesson") || msg.includes("plan")) {
+        return "A simple plan is: revisit the setting, choose materials, build it, add details, then describe and share the final model.";
+      }
+
+      return "That’s a great question. This is a prototype chatbot for now, so you can later connect it to a real AI system or backend.";
+    }
+
+    function sendMessage() {
+      const userText = chatbotInput.value.trim();
+      if (!userText) return;
+
+      addMessage(userText, "user");
+      chatbotInput.value = "";
+
+      setTimeout(() => {
+        const reply = getPrototypeReply(userText);
+        addMessage(reply, "bot");
+      }, 500);
+    }
+
+    chatbotSend.addEventListener("click", sendMessage);
+
+    chatbotInput.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
